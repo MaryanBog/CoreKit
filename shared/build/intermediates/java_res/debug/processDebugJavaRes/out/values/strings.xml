@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">COREKIT</string>
+    <string name="desk_online">DESK ONLINE</string>
+    <string name="menu_settings">SETTINGS</string>
+    <string name="menu_edit_desk">Customize desk</string>
+    <string name="menu_language">Language: RU</string>
+    <string name="done">DONE</string>
+    <string name="select_tool_hint">SELECT A TOOL ON THE DESK</string>
+    <string name="edit_desk_hint">DRAG CARDS • TAP BADGE TO HIDE</string>
+    <string name="all_cards_hidden">All cards are hidden. Tap SETTINGS above to bring them back.</string>
+    <string name="btn_open">OPEN</string>
+    <string name="btn_hold_drag">HOLD &amp; DRAG</string>
+    <string name="badge_show">SHOW</string>
+    <string name="badge_hidden">HIDDEN</string>
+    <string name="local_time">LOCAL TIME</string>
+
+    <string name="tool_calc_title">CALCULATOR</string>
+    <string name="tool_calc_sub">Math, history &amp; converter</string>
+    <string name="tool_clock_title">CLOCK</string>
+    <string name="tool_clock_sub">Time, alarm, timer &amp; stopwatch</string>
+    <string name="tool_notes_title">NOTEPAD</string>
+    <string name="tool_notes_sub">Quick notes &amp; checklists</string>
+    <string name="tool_calendar_title">CALENDAR</string>
+    <string name="tool_calendar_sub">Schedule &amp; reminders</string>
+
+    <string name="preview_no_events">No events</string>
+    <string name="preview_note_title">Quick note</string>
+    <string name="preview_note_snippet">Tap to create a new note...</string>
+
+    <string name="btn_back_desk">DESK</string>
+    <string name="calc_history_title">HISTORY</string>
+    <string name="calc_clear_history">CLEAR</string>
+    <string name="calc_no_history">No calculations yet</string>
+    <string name="calc_copied">Copied to clipboard</string>
+
+    <string name="clock_tab_time">TIME</string>
+    <string name="clock_tab_alarm">ALARM</string>
+    <string name="clock_tab_timer">TIMER</string>
+    <string name="clock_tab_stopwatch">STOPWATCH</string>
+    <string name="clock_start">START</string>
+    <string name="clock_pause">PAUSE</string>
+    <string name="clock_reset">RESET</string>
+    <string name="clock_lap">LAP</string>
+    <string name="clock_lap_prefix">LAP</string>
+    <string name="clock_timer_done">TIME IS UP!</string>
+    <string name="clock_hub_timer_prefix">TIMER</string>
+    <string name="clock_hub_alarm_prefix">ALARM</string>
+    <string name="alarm_add_btn">+ ADD ALARM</string>
+    <string name="alarm_label_hint">Alarm label...</string>
+    <string name="alarm_empty">No alarms set</string>
+    <string name="alarm_stop_ringing">STOP ALARM SOUND</string>
+
+    <string name="notes_new_btn">+ NEW NOTE</string>
+    <string name="notes_empty">No notes yet. Tap + NEW NOTE to start.</string>
+    <string name="notes_title_hint">Title...</string>
+    <string name="notes_body_hint">Write a note...</string>
+    <string name="notes_add_task_hint">New checklist item...</string>
+    <string name="notes_save">SAVE</string>
+    <string name="notes_delete">DELETE</string>
+    <string name="notes_pin">PIN</string>
+    <string name="notes_pinned">PINNED</string>
+    <string name="notes_mode_text">TEXT</string>
+    <string name="notes_mode_list">CHECKLIST</string>
+
+    <string name="cal_weekdays">MON,TUE,WED,THU,FRI,SAT,SUN</string>
+    <string name="cal_today">TODAY</string>
+    <string name="cal_event_hint">Event title...</string>
+    <string name="cal_add_btn">ADD</string>
+    <string name="cal_no_events_day">No events for this day</string>
+    <string name="clock_world">WORLD</string>
+    <string name="clock_custom_seconds">Seconds</string>
+    <string name="alarm_weekdays">Mo|Tu|We|Th|Fr|Sa|Su</string>
+    <string name="alarm_once">Once</string>
+    <string name="alarm_repeat">Repeat</string>
+    <string name="alarm_sound">Sound</string>
+    <string name="alarm_vibration">Vibration</string>
+    <string name="notes_search">Search notes</string>
+    <string name="notes_sort_created">Sort: created</string>
+    <string name="notes_sort_updated">Sort: edited</string>
+    <string name="notes_no_results">No matching notes</string>
+    <string name="notes_delete_confirm">Delete this note?</string>
+    <string name="notes_cancel">Cancel</string>
+    <string name="notes_copy">Copy</string>
+    <string name="notes_share">Share</string>
+</resources>

@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:2:1-22:12
-INJECTED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:2:1-22:12
-INJECTED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:2:1-22:12
-INJECTED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:2:1-22:12
+ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:2:1-32:12
+INJECTED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:2:1-32:12
+INJECTED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:2:1-32:12
+INJECTED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:2:1-32:12
 MERGED from [:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\m7823\.gradle\caches\8.11.1\transforms\1e3bc8265250db157281de8234bf5ccc\transformed\appcompat-resources-1.6.1\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.appcompat:appcompat:1.6.1] C:\Users\m7823\.gradle\caches\8.11.1\transforms\5f21c5b6dbef8ceb575e15adc172ee1a\transformed\appcompat-1.6.1\AndroidManifest.xml:17:1-22:12
@@ -65,9 +65,33 @@ MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\m7823\.gradle\cache
 		INJECTED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml
 	xmlns:android
 		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:2:11-69
+uses-permission#android.permission.SCHEDULE_EXACT_ALARM
+ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:4:5-79
+	android:name
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:4:22-76
+uses-permission#android.permission.USE_EXACT_ALARM
+ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:5:5-74
+	android:name
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:5:22-71
+uses-permission#android.permission.RECEIVE_BOOT_COMPLETED
+ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:6:5-81
+	android:name
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:6:22-78
+uses-permission#android.permission.VIBRATE
+ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:7:5-66
+	android:name
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:7:22-63
+uses-permission#android.permission.WAKE_LOCK
+ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:8:5-68
+	android:name
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:8:22-65
+uses-permission#android.permission.POST_NOTIFICATIONS
+ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:9:5-77
+	android:name
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:9:22-74
 application
-ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:4:5-20:19
-INJECTED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:4:5-20:19
+ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:11:5-30:19
+INJECTED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:11:5-30:19
 MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\ade538711831773b5697a99837d27145\transformed\emoji2-1.3.0\AndroidManifest.xml:23:5-33:19
 MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\ade538711831773b5697a99837d27145\transformed\emoji2-1.3.0\AndroidManifest.xml:23:5-33:19
 MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\m7823\.gradle\caches\8.11.1\transforms\776019dfca9cde63890b8e90c4d5cbaa\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:23:5-33:19
@@ -85,35 +109,49 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\m7823\.gradle\cach
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.12.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\1193caf5b8cca9a6ff190143940c59e1\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:9:9-35
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:16:9-35
 	android:label
-		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:7:9-32
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:14:9-32
 	android:roundIcon
-		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:8:9-48
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:15:9-48
 	android:icon
-		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:6:9-43
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:13:9-43
 	android:allowBackup
-		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:5:9-35
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:12:9-35
 	android:theme
-		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:10:9-65
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:17:9-65
 activity#com.lockrion.corekit.MainActivity
-ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:11:9-19:20
+ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:18:9-26:20
 	android:exported
-		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:13:13-36
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:20:13-36
 	android:configChanges
-		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:14:13-225
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:21:13-225
 	android:name
-		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:12:13-41
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:19:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:15:13-18:29
+ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:22:13-25:29
 action#android.intent.action.MAIN
-ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:16:17-69
+ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:23:17-69
 	android:name
-		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:16:25-66
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:23:25-66
 category#android.intent.category.LAUNCHER
-ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:17:17-77
+ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:24:17-77
 	android:name
-		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:17:27-74
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:24:27-74
+receiver#com.lockrion.corekit.tools.clock.CoreAlarmReceiver
+ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:27:13-29:24
+	android:enabled
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:27:89-111
+	android:exported
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:27:112-136
+	android:name
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:27:23-88
+intent-filter#action:name:android.intent.action.BOOT_COMPLETED
+ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:28:17-110
+action#android.intent.action.BOOT_COMPLETED
+ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:28:32-94
+	android:name
+		ADDED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:28:40-91
 uses-sdk
 INJECTED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml

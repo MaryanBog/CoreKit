@@ -1,0 +1,64 @@
+package com.lockrion.corekit.hub
+
+import androidx.compose.ui.graphics.Color
+import com.lockrion.corekit.ui.theme.CoreKitColors
+import corekit.shared.generated.resources.*
+import org.jetbrains.compose.resources.ExperimentalResourceApi
+import org.jetbrains.compose.resources.StringResource
+
+enum class CoreToolId {
+    CALCULATOR,
+    CLOCK,
+    NOTES,
+    CALENDAR
+}
+
+@OptIn(ExperimentalResourceApi::class)
+data class CoreToolCard(
+    val id: CoreToolId,
+    val titleRes: StringResource,
+    val subtitleRes: StringResource,
+    val accentColor: Color,
+    val isVisible: Boolean = true
+)
+
+data class HubLivePreviewState(
+    val currentTime: String = "16:00",
+    val currentSeconds: String = "00",
+    val activeTimer: String? = null,
+    val dayNumber: String = "23",
+    val monthAndWeekday: String = "ДЕКАБРЬ • СР",
+    val nextEvent: String? = null,
+    val lastNoteTitle: String? = null,
+    val lastNoteSnippet: String? = null,
+    val lastCalcExpression: String = "128 × 4",
+    val lastCalcResult: String = "512"
+)
+
+@OptIn(ExperimentalResourceApi::class)
+fun defaultCoreTools(): List<CoreToolCard> = listOf(
+    CoreToolCard(
+        id = CoreToolId.CALCULATOR,
+        titleRes = Res.string.tool_calc_title,
+        subtitleRes = Res.string.tool_calc_sub,
+        accentColor = CoreKitColors.EmeraldPrimary
+    ),
+    CoreToolCard(
+        id = CoreToolId.CLOCK,
+        titleRes = Res.string.tool_clock_title,
+        subtitleRes = Res.string.tool_clock_sub,
+        accentColor = CoreKitColors.MintAccent
+    ),
+    CoreToolCard(
+        id = CoreToolId.NOTES,
+        titleRes = Res.string.tool_notes_title,
+        subtitleRes = Res.string.tool_notes_sub,
+        accentColor = CoreKitColors.LimeAccent
+    ),
+    CoreToolCard(
+        id = CoreToolId.CALENDAR,
+        titleRes = Res.string.tool_calendar_title,
+        subtitleRes = Res.string.tool_calendar_sub,
+        accentColor = CoreKitColors.AmberAccent
+    )
+)
