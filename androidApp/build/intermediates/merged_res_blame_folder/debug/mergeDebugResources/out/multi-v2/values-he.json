@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.lockrion.corekit.androidApp-mergeDebugResources-43:/values-he/values-he.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\m7823\\.gradle\\caches\\8.11.1\\transforms\\2a487d7f7c1f58cb217c454ee6947417\\transformed\\zxing-android-embedded-4.3.0\\res\\values-he\\values-he.xml",
+                    "from": {
+                        "startLines": "2,3,4,5",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,111,161,296",
+                        "endColumns": "55,49,134,89",
+                        "endOffsets": "106,156,291,381"
+                    }
+                }
+            ]
+        }
+    ]
+}

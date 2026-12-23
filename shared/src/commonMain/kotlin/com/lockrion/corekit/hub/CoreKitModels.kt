@@ -10,7 +10,15 @@ enum class CoreToolId {
     CALCULATOR,
     CLOCK,
     NOTES,
-    CALENDAR
+    CALENDAR,
+    CONVERTER,
+    QR,
+    PASSWORD,
+    RECORDER,
+    FLASHLIGHT,
+    MEASUREMENT,
+    SCANNER,
+    RANDOMIZER
 }
 
 @OptIn(ExperimentalResourceApi::class)
@@ -23,6 +31,7 @@ data class CoreToolCard(
 )
 
 data class HubLivePreviewState(
+    val converterPreview: String = "cm → m",
     val currentTime: String = "16:00",
     val currentSeconds: String = "00",
     val activeTimer: String? = null,
@@ -60,5 +69,13 @@ fun defaultCoreTools(): List<CoreToolCard> = listOf(
         titleRes = Res.string.tool_calendar_title,
         subtitleRes = Res.string.tool_calendar_sub,
         accentColor = CoreKitColors.AmberAccent
-    )
+    ),
+    CoreToolCard(CoreToolId.CONVERTER, Res.string.tool_converter_title, Res.string.tool_converter_sub, Color(0xFF54A8FF)),
+    CoreToolCard(CoreToolId.QR, Res.string.tool_qr_title, Res.string.tool_qr_sub, Color(0xFFB39DFF)),
+    CoreToolCard(CoreToolId.PASSWORD, Res.string.tool_password_title, Res.string.tool_password_sub, Color(0xFFE89D55)),
+    CoreToolCard(CoreToolId.RECORDER, Res.string.tool_recorder_title, Res.string.tool_recorder_sub, Color(0xFFF47786)),
+    CoreToolCard(CoreToolId.FLASHLIGHT, Res.string.tool_flashlight_title, Res.string.tool_flashlight_sub, Color(0xFFFFD65A)),
+    CoreToolCard(CoreToolId.MEASUREMENT, Res.string.tool_measurement_title, Res.string.tool_measurement_sub, Color(0xFF81C7FF)),
+    CoreToolCard(CoreToolId.SCANNER, Res.string.tool_scanner_title, Res.string.tool_scanner_sub, Color(0xFF78D9B0)),
+    CoreToolCard(CoreToolId.RANDOMIZER, Res.string.tool_randomizer_title, Res.string.tool_randomizer_sub, Color(0xFFD99AF5))
 )

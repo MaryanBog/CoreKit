@@ -83,4 +83,20 @@
     <string name="notes_cancel">Cancel</string>
     <string name="notes_copy">Copy</string>
     <string name="notes_share">Share</string>
+    <string name="tool_converter_title">Converter</string>
+    <string name="tool_converter_sub">Units and currency</string>
+    <string name="tool_qr_title">QR Tools</string>
+    <string name="tool_qr_sub">Scan / Create</string>
+    <string name="tool_password_title">Passwords</string>
+    <string name="tool_password_sub">Generate password</string>
+    <string name="tool_recorder_title">Recorder</string>
+    <string name="tool_recorder_sub">Voice recordings</string>
+    <string name="tool_flashlight_title">Flashlight</string>
+    <string name="tool_flashlight_sub">Light / SOS</string>
+    <string name="tool_measurement_title">Measurements</string>
+    <string name="tool_measurement_sub">Compass / Level / Ruler</string>
+    <string name="tool_scanner_title">Scanner</string>
+    <string name="tool_scanner_sub">Scan / PDF</string>
+    <string name="tool_randomizer_title">Randomizer</string>
+    <string name="tool_randomizer_sub">Numbers • Coin • Dice • List</string>
 </resources>

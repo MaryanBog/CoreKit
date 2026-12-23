@@ -10,3 +10,5 @@ actual fun getMonthGridInfo(yearOffset: Int, monthOffset: Int): MonthGridInfo {
         todayKey = "2026-12-23"
     )
 }
+
+actual fun calendarNow(): String = platform.Foundation.NSDateFormatter().apply { dateFormat = "yyyy-MM-dd HH:mm"; locale = platform.Foundation.NSLocale("en_US_POSIX") }.stringFromDate(platform.Foundation.NSDate())

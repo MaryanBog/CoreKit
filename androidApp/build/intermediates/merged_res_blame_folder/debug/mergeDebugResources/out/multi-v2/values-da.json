@@ -1,8 +1,25 @@
 {
     "logs": [
         {
-            "outputFile": "com.lockrion.corekit.androidApp-mergeDebugResources-42:/values-da/values-da.xml",
+            "outputFile": "com.lockrion.corekit.androidApp-mergeDebugResources-43:/values-da/values-da.xml",
             "map": [
+                {
+                    "source": "C:\\Users\\m7823\\.gradle\\caches\\8.11.1\\transforms\\2a487d7f7c1f58cb217c454ee6947417\\transformed\\zxing-android-embedded-4.3.0\\res\\values-da\\values-da.xml",
+                    "from": {
+                        "startLines": "2,3,4,5",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,114,161,307",
+                        "endColumns": "58,46,145,109",
+                        "endOffsets": "109,156,302,412"
+                    },
+                    "to": {
+                        "startLines": "57,58,59,60",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "5257,5316,5363,5509",
+                        "endColumns": "58,46,145,109",
+                        "endOffsets": "5311,5358,5504,5614"
+                    }
+                },
                 {
                     "source": "C:\\Users\\m7823\\.gradle\\caches\\8.11.1\\transforms\\5f21c5b6dbef8ceb575e15adc172ee1a\\transformed\\appcompat-1.6.1\\res\\values-da\\values-da.xml",
                     "from": {

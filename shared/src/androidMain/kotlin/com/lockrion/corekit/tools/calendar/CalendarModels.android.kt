@@ -38,3 +38,5 @@ actual fun getMonthGridInfo(yearOffset: Int, monthOffset: Int): MonthGridInfo {
         todayKey = todayKey
     )
 }
+
+actual fun calendarNow(): String = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(java.util.Date())

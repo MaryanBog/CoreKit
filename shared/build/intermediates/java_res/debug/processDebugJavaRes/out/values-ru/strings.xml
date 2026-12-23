@@ -83,4 +83,20 @@
     <string name="notes_cancel">Отмена</string>
     <string name="notes_copy">Копировать</string>
     <string name="notes_share">Поделиться</string>
+    <string name="tool_converter_title">Конвертер</string>
+    <string name="tool_converter_sub">Единицы и валюты</string>
+    <string name="tool_qr_title">QR-коды</string>
+    <string name="tool_qr_sub">Сканировать / Создать</string>
+    <string name="tool_password_title">Пароли</string>
+    <string name="tool_password_sub">Генератор паролей</string>
+    <string name="tool_recorder_title">Диктофон</string>
+    <string name="tool_recorder_sub">Аудиозаписи</string>
+    <string name="tool_flashlight_title">Фонарик</string>
+    <string name="tool_flashlight_sub">Свет / SOS</string>
+    <string name="tool_measurement_title">Измерения</string>
+    <string name="tool_measurement_sub">Компас / Уровень / Линейка</string>
+    <string name="tool_scanner_title">Сканер</string>
+    <string name="tool_scanner_sub">Сканирование / PDF</string>
+    <string name="tool_randomizer_title">Случайный выбор</string>
+    <string name="tool_randomizer_sub">Числа • Монета • Кубики • Список</string>
 </resources>

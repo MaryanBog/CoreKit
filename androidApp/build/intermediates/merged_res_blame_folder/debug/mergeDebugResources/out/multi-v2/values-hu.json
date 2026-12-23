@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.lockrion.corekit.androidApp-mergeDebugResources-42:/values-hu/values-hu.xml",
+            "outputFile": "com.lockrion.corekit.androidApp-mergeDebugResources-43:/values-hu/values-hu.xml",
             "map": [
                 {
                     "source": "C:\\Users\\m7823\\.gradle\\caches\\8.11.1\\transforms\\c0ae9e83515a5fd8047cf4ebc1f69dcb\\transformed\\ui-release\\res\\values-hu\\values-hu.xml",
@@ -69,6 +69,23 @@
                         "startOffsets": "105,213,305,420,504,619,742,819,894,985,1078,1173,1267,1367,1460,1555,1650,1741,1832,1915,2025,2135,2235,2346,2455,2574,2756,4700",
                         "endColumns": "107,91,114,83,114,122,76,74,90,92,94,93,99,92,94,94,90,90,82,109,109,99,110,108,118,181,102,83",
                         "endOffsets": "208,300,415,499,614,737,814,889,980,1073,1168,1262,1362,1455,1550,1645,1736,1827,1910,2020,2130,2230,2341,2450,2569,2751,2854,4779"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\m7823\\.gradle\\caches\\8.11.1\\transforms\\2a487d7f7c1f58cb217c454ee6947417\\transformed\\zxing-android-embedded-4.3.0\\res\\values-hu\\values-hu.xml",
+                    "from": {
+                        "startLines": "2,3,4,5",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,114,161,287",
+                        "endColumns": "58,46,125,115",
+                        "endOffsets": "109,156,282,398"
+                    },
+                    "to": {
+                        "startLines": "57,58,59,60",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "5411,5470,5517,5643",
+                        "endColumns": "58,46,125,115",
+                        "endOffsets": "5465,5512,5638,5754"
                     }
                 }
             ]

@@ -4,7 +4,12 @@ data class CalendarEvent(
     val id: Long,
     val dateKey: String, // YYYY-MM-DD
     val time: String,    // HH:mm
-    val title: String
+    val title: String,
+    val description: String = "",
+    val endTime: String = "",
+    val allDay: Boolean = false,
+    val repeat: Int = 0,
+    val color: Int = 0
 )
 
 data class MonthGridInfo(

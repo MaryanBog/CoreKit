@@ -26,137 +26,231 @@
 16    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 16-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:9:5-77
 16-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:9:22-74
-17
-18    <permission
-18-->[androidx.core:core:1.12.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\1193caf5b8cca9a6ff190143940c59e1\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
-19        android:name="com.lockrion.corekit.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-19-->[androidx.core:core:1.12.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\1193caf5b8cca9a6ff190143940c59e1\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
-20        android:protectionLevel="signature" />
-20-->[androidx.core:core:1.12.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\1193caf5b8cca9a6ff190143940c59e1\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
-21
-22    <uses-permission android:name="com.lockrion.corekit.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-22-->[androidx.core:core:1.12.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\1193caf5b8cca9a6ff190143940c59e1\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
-22-->[androidx.core:core:1.12.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\1193caf5b8cca9a6ff190143940c59e1\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
-23
-24    <application
-24-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:11:5-30:19
-25        android:allowBackup="true"
-25-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:12:9-35
-26        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-26-->[androidx.core:core:1.12.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\1193caf5b8cca9a6ff190143940c59e1\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
-27        android:debuggable="true"
-28        android:extractNativeLibs="false"
-29        android:icon="@mipmap/ic_launcher"
-29-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:13:9-43
-30        android:label="CoreKit"
-30-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:14:9-32
-31        android:roundIcon="@mipmap/ic_launcher"
-31-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:15:9-48
-32        android:supportsRtl="true"
-32-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:16:9-35
-33        android:theme="@style/Theme.AppCompat.Light.NoActionBar" >
-33-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:17:9-65
-34        <activity
-34-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:18:9-26:20
-35            android:name="com.lockrion.corekit.MainActivity"
-35-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:19:13-41
-36            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|mnc|colorMode|density|fontScale|fontWeightAdjustment|keyboard|layoutDirection|locale|mcc|navigation|smallestScreenSize|touchscreen|uiMode"
-36-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:21:13-225
-37            android:exported="true" >
-37-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:20:13-36
-38            <intent-filter>
-38-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:22:13-25:29
-39                <action android:name="android.intent.action.MAIN" />
-39-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:23:17-69
-39-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:23:25-66
-40
-41                <category android:name="android.intent.category.LAUNCHER" />
-41-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:24:17-77
-41-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:24:27-74
-42            </intent-filter>
-43        </activity>
-44
-45        <receiver
-45-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:27:13-29:24
-46            android:name="com.lockrion.corekit.tools.clock.CoreAlarmReceiver"
-46-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:27:23-88
-47            android:enabled="true"
-47-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:27:89-111
-48            android:exported="false" >
-48-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:27:112-136
-49            <intent-filter>
-49-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:28:17-110
-50                <action android:name="android.intent.action.BOOT_COMPLETED" />
-50-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:28:32-94
-50-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:28:40-91
-51            </intent-filter>
-52        </receiver>
-53
-54        <provider
-54-->[androidx.emoji2:emoji2:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\ade538711831773b5697a99837d27145\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
-55            android:name="androidx.startup.InitializationProvider"
-55-->[androidx.emoji2:emoji2:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\ade538711831773b5697a99837d27145\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
-56            android:authorities="com.lockrion.corekit.androidx-startup"
-56-->[androidx.emoji2:emoji2:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\ade538711831773b5697a99837d27145\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
-57            android:exported="false" >
-57-->[androidx.emoji2:emoji2:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\ade538711831773b5697a99837d27145\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
-58            <meta-data
-58-->[androidx.emoji2:emoji2:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\ade538711831773b5697a99837d27145\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
-59                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-59-->[androidx.emoji2:emoji2:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\ade538711831773b5697a99837d27145\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
-60                android:value="androidx.startup" />
-60-->[androidx.emoji2:emoji2:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\ade538711831773b5697a99837d27145\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
-61            <meta-data
-61-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\m7823\.gradle\caches\8.11.1\transforms\776019dfca9cde63890b8e90c4d5cbaa\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:29:13-31:52
-62                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-62-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\m7823\.gradle\caches\8.11.1\transforms\776019dfca9cde63890b8e90c4d5cbaa\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:30:17-78
-63                android:value="androidx.startup" />
-63-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\m7823\.gradle\caches\8.11.1\transforms\776019dfca9cde63890b8e90c4d5cbaa\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:31:17-49
-64            <meta-data
-64-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
-65                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-65-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
-66                android:value="androidx.startup" />
-66-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
-67        </provider>
-68
-69        <receiver
-69-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
-70            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-70-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
-71            android:directBootAware="false"
-71-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
-72            android:enabled="true"
-72-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
-73            android:exported="true"
-73-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
-74            android:permission="android.permission.DUMP" >
-74-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
-75            <intent-filter>
-75-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
-76                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-76-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
-76-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
-77            </intent-filter>
-78            <intent-filter>
-78-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
-79                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-79-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
-79-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
-80            </intent-filter>
-81            <intent-filter>
-81-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
-82                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-82-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
-82-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
-83            </intent-filter>
-84            <intent-filter>
-84-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
-85                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-85-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
-85-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
-86            </intent-filter>
-87        </receiver>
-88    </application>
-89
-90</manifest>
+17    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+17-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:7:5-71
+17-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:7:22-68
+18
+19    <uses-feature
+19-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:9:5-11:36
+20        android:name="android.hardware.camera.flash"
+20-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:10:9-53
+21        android:required="false" />
+21-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:11:9-33
+22
+23    <permission
+23-->[androidx.core:core:1.12.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\1193caf5b8cca9a6ff190143940c59e1\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
+24        android:name="com.lockrion.corekit.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+24-->[androidx.core:core:1.12.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\1193caf5b8cca9a6ff190143940c59e1\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
+25        android:protectionLevel="signature" />
+25-->[androidx.core:core:1.12.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\1193caf5b8cca9a6ff190143940c59e1\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
+26
+27    <uses-permission android:name="com.lockrion.corekit.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+27-->[androidx.core:core:1.12.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\1193caf5b8cca9a6ff190143940c59e1\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
+27-->[androidx.core:core:1.12.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\1193caf5b8cca9a6ff190143940c59e1\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
+28    <uses-permission android:name="android.permission.CAMERA" /> <!-- Don't require camera, as this requires a rear camera. This allows it to work on the Nexus 7 -->
+28-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:22:5-65
+28-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:22:22-62
+29    <uses-feature
+29-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:25:5-27:36
+30        android:name="android.hardware.camera"
+30-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:26:9-47
+31        android:required="false" />
+31-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:27:9-33
+32    <uses-feature
+32-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:28:5-30:36
+33        android:name="android.hardware.camera.front"
+33-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:29:9-53
+34        android:required="false" /> <!-- TODO replace above two with next line after Android 4.2 -->
+34-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:30:9-33
+35    <!-- <uses-feature android:name="android.hardware.camera.any"/> -->
+36    <uses-feature
+36-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:33:5-35:36
+37        android:name="android.hardware.camera.autofocus"
+37-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:34:9-57
+38        android:required="false" />
+38-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:35:9-33
+39    <uses-feature
+39-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:39:5-41:36
+40        android:name="android.hardware.screen.landscape"
+40-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:40:9-57
+41        android:required="false" />
+41-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:41:9-33
+42    <uses-feature
+42-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:42:5-44:36
+43        android:name="android.hardware.wifi"
+43-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:43:9-45
+44        android:required="false" />
+44-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:44:9-33
+45
+46    <application
+46-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:11:5-30:19
+47        android:allowBackup="true"
+47-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:12:9-35
+48        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+48-->[androidx.core:core:1.12.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\1193caf5b8cca9a6ff190143940c59e1\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
+49        android:debuggable="true"
+50        android:extractNativeLibs="false"
+51        android:icon="@mipmap/ic_launcher"
+51-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:13:9-43
+52        android:label="CoreKit"
+52-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:14:9-32
+53        android:roundIcon="@mipmap/ic_launcher"
+53-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:15:9-48
+54        android:supportsRtl="true"
+54-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:16:9-35
+55        android:testOnly="true"
+56        android:theme="@style/Theme.AppCompat.Light.NoActionBar" >
+56-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:17:9-65
+57        <activity
+57-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:18:9-26:20
+58            android:name="com.lockrion.corekit.MainActivity"
+58-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:19:13-41
+59            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|mnc|colorMode|density|fontScale|fontWeightAdjustment|keyboard|layoutDirection|locale|mcc|navigation|smallestScreenSize|touchscreen|uiMode"
+59-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:21:13-225
+60            android:exported="true" >
+60-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:20:13-36
+61            <intent-filter>
+61-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:22:13-25:29
+62                <action android:name="android.intent.action.MAIN" />
+62-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:23:17-69
+62-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:23:25-66
+63
+64                <category android:name="android.intent.category.LAUNCHER" />
+64-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:24:17-77
+64-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:24:27-74
+65            </intent-filter>
+66        </activity>
+67
+68        <receiver
+68-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:27:13-29:24
+69            android:name="com.lockrion.corekit.tools.clock.CoreAlarmReceiver"
+69-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:27:23-88
+70            android:enabled="true"
+70-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:27:89-111
+71            android:exported="false" >
+71-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:27:112-136
+72            <intent-filter>
+72-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:28:17-110
+73                <action android:name="android.intent.action.BOOT_COMPLETED" />
+73-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:28:32-94
+73-->C:\Work\CoreKit\androidApp\src\androidMain\AndroidManifest.xml:28:40-91
+74            </intent-filter>
+75        </receiver>
+76
+77        <provider
+77-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:14:9-22:20
+78            android:name="com.lockrion.corekit.tools.scanner.ScanFileProvider"
+78-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:15:13-79
+79            android:authorities="com.lockrion.corekit.scans"
+79-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:16:13-57
+80            android:exported="false"
+80-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:17:13-37
+81            android:grantUriPermissions="true" >
+81-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:18:13-47
+82            <meta-data
+82-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:19:13-21:62
+83                android:name="android.support.FILE_PROVIDER_PATHS"
+83-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:20:17-67
+84                android:resource="@xml/corekit_scan_paths" />
+84-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:21:17-59
+85        </provider>
+86        <provider
+86-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:23:9-31:20
+87            android:name="androidx.core.content.FileProvider"
+87-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:24:13-62
+88            android:authorities="com.lockrion.corekit.recordings"
+88-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:25:13-62
+89            android:exported="false"
+89-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:26:13-37
+90            android:grantUriPermissions="true" >
+90-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:27:13-47
+91            <meta-data
+91-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:19:13-21:62
+92                android:name="android.support.FILE_PROVIDER_PATHS"
+92-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:20:17-67
+93                android:resource="@xml/corekit_recording_paths" />
+93-->[:shared] C:\Work\CoreKit\shared\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:21:17-59
+94        </provider>
+95        <provider
+95-->[androidx.emoji2:emoji2:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\ade538711831773b5697a99837d27145\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+96            android:name="androidx.startup.InitializationProvider"
+96-->[androidx.emoji2:emoji2:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\ade538711831773b5697a99837d27145\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+97            android:authorities="com.lockrion.corekit.androidx-startup"
+97-->[androidx.emoji2:emoji2:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\ade538711831773b5697a99837d27145\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+98            android:exported="false" >
+98-->[androidx.emoji2:emoji2:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\ade538711831773b5697a99837d27145\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+99            <meta-data
+99-->[androidx.emoji2:emoji2:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\ade538711831773b5697a99837d27145\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+100                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+100-->[androidx.emoji2:emoji2:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\ade538711831773b5697a99837d27145\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+101                android:value="androidx.startup" />
+101-->[androidx.emoji2:emoji2:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\ade538711831773b5697a99837d27145\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+102            <meta-data
+102-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\m7823\.gradle\caches\8.11.1\transforms\776019dfca9cde63890b8e90c4d5cbaa\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:29:13-31:52
+103                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+103-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\m7823\.gradle\caches\8.11.1\transforms\776019dfca9cde63890b8e90c4d5cbaa\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:30:17-78
+104                android:value="androidx.startup" />
+104-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\m7823\.gradle\caches\8.11.1\transforms\776019dfca9cde63890b8e90c4d5cbaa\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:31:17-49
+105            <meta-data
+105-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+106                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+106-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+107                android:value="androidx.startup" />
+107-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+108        </provider>
+109
+110        <receiver
+110-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+111            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+111-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+112            android:directBootAware="false"
+112-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+113            android:enabled="true"
+113-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+114            android:exported="true"
+114-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+115            android:permission="android.permission.DUMP" >
+115-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+116            <intent-filter>
+116-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+117                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+117-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+117-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+118            </intent-filter>
+119            <intent-filter>
+119-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+120                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+120-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+120-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+121            </intent-filter>
+122            <intent-filter>
+122-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+123                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+123-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+123-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+124            </intent-filter>
+125            <intent-filter>
+125-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+126                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+126-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+126-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\e24cf0b00d1b6541569324ddd1651cba\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+127            </intent-filter>
+128        </receiver>
+129
+130        <activity
+130-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:47:9-53:63
+131            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+131-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:48:13-74
+132            android:clearTaskOnLaunch="true"
+132-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:49:13-45
+133            android:screenOrientation="sensorLandscape"
+133-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:50:13-56
+134            android:stateNotNeeded="true"
+134-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:51:13-42
+135            android:theme="@style/zxing_CaptureTheme"
+135-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:52:13-54
+136            android:windowSoftInputMode="stateAlwaysHidden" />
+136-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\m7823\.gradle\caches\8.11.1\transforms\2a487d7f7c1f58cb217c454ee6947417\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:53:13-60
+137    </application>
+138
+139</manifest>

@@ -1,3 +1,18 @@
+import androidx.compose.material.Surface
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material.Shapes
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.dp
+import com.lockrion.corekit.tools.converter.ConverterScreen
+import com.lockrion.corekit.tools.qr.QrScreen
+import com.lockrion.corekit.tools.password.PasswordScreen
+import com.lockrion.corekit.tools.recorder.RecorderScreen
+import com.lockrion.corekit.tools.measurement.MeasurementScreen
+import com.lockrion.corekit.tools.scanner.ScannerScreen
+import com.lockrion.corekit.tools.randomizer.RandomizerScreen
+import com.lockrion.corekit.tools.flashlight.FlashlightScreen
 import kotlin.time.TimeSource
 import com.lockrion.corekit.tools.clock.*
 import com.lockrion.corekit.hub.readDeskSetting
@@ -13,7 +28,7 @@ import com.lockrion.corekit.i18n.AppLanguage
 import com.lockrion.corekit.i18n.applyAppLocale
 import com.lockrion.corekit.tools.calculator.CalcHistoryItem
 import com.lockrion.corekit.tools.calculator.CalculatorScreen
-import com.lockrion.corekit.tools.calendar.CalendarEvent
+import com.lockrion.corekit.tools.calendar.*
 import com.lockrion.corekit.tools.calendar.CalendarScreen
 import com.lockrion.corekit.tools.calendar.getMonthGridInfo
 import com.lockrion.corekit.tools.clock.ClockScreen
@@ -35,6 +50,13 @@ import org.jetbrains.compose.resources.stringResource
 @OptIn(ExperimentalResourceApi::class)
 @Composable
 fun App() {
+    var revision by remember { mutableStateOf(0) }
+    key(revision) { AppContent { revision++ } }
+}
+
+@OptIn(ExperimentalResourceApi::class)
+@Composable
+private fun AppContent(onRestored: () -> Unit) {
     val colors = darkColors(
         primary = CoreKitColors.EmeraldPrimary,
         background = CoreKitColors.BgCharcoal,
@@ -48,12 +70,12 @@ fun App() {
         val hidden = readDeskSetting("hidden").orEmpty().split(",")
         defaults.sortedBy { saved.indexOf(it.id.name).let { n -> if (n < 0) Int.MAX_VALUE else n } }.map { it.copy(isVisible = it.id.name !in hidden) }
     }) }
-    var liveState by remember { mutableStateOf(HubLivePreviewState(lastCalcExpression = "", lastCalcResult = "0")) }
+    var liveState by remember { mutableStateOf(HubLivePreviewState(lastCalcExpression = "", lastCalcResult = "0", converterPreview = readDeskSetting("converterPreview") ?: "cm → m")) }
     var activeTool by remember { mutableStateOf<CoreToolId?>(null) }
     var calcHistory by remember { mutableStateOf<List<CalcHistoryItem>>(readDeskSetting("calcHistory").orEmpty().lineSequence().mapNotNull { line -> val parts = line.split("\t", limit = 2); if (parts.size == 2) CalcHistoryItem(parts[0], parts[1]) else null }.take(30).toList()) }
     var clockState by remember { mutableStateOf(ClockToolState(alarms = loadClockAlarms(), timerTotalSec = readDeskSetting("clockDuration")?.toIntOrNull()?.coerceIn(1, 359999) ?: 300, timerRemainingSec = readDeskSetting("clockDuration")?.toIntOrNull()?.coerceIn(1, 359999) ?: 300)) }
     var notes by remember { mutableStateOf<List<CoreNote>>(loadNotes()) }
-    var calendarEvents by remember { mutableStateOf<List<CalendarEvent>>(emptyList()) }
+    var calendarEvents by remember { mutableStateOf<List<CalendarEvent>>(loadCalendarEvents()) }
 
     LaunchedEffect(calcHistory) {
         writeDeskSetting("calcHistory", calcHistory.joinToString("\n") { it.expression + "\t" + it.result })
@@ -116,16 +138,19 @@ fun App() {
         val noteTitlePreview = topNote?.let { it.title.ifBlank { defaultNoteTitle } }
         val noteSnippetPreview = topNote?.previewSnippet()
 
-        val todayKey = remember { getMonthGridInfo(0, 0).todayKey }
-        val upcomingEvent = remember(calendarEvents, todayKey) {
-            calendarEvents
-                .filter { it.dateKey >= todayKey }
-                .sortedWith(compareBy({ it.dateKey }, { it.time }))
-                .firstOrNull()
-        }
-        val nextEventPreview = upcomingEvent?.let { "${it.time} ${it.title}" }
+        var calendarMoment by remember { mutableStateOf(calendarNow()) }
+        LaunchedEffect(Unit) { while (true) { calendarMoment = calendarNow(); delay(1000L) } }
+        val upcomingEvent = remember(calendarEvents, calendarMoment) { upcomingCalendarEvents(calendarEvents, calendarMoment.take(10), calendarMoment.takeLast(5)).firstOrNull() }
+        val nextEventPreview = upcomingEvent?.let { "${it.dateKey} ${if (it.allDay) "" else it.time} ${it.title}" }
 
-        MaterialTheme(colors = colors) {
+        val accent = tools.firstOrNull { it.id == activeTool }?.accentColor ?: CoreKitColors.EmeraldPrimary
+        MaterialTheme(
+            colors = colors.copy(primary = accent, primaryVariant = accent, secondary = accent, secondaryVariant = accent,
+                onPrimary = CoreKitColors.BgCharcoal, onSecondary = CoreKitColors.BgCharcoal,
+                onBackground = CoreKitColors.TextPrimary, onSurface = CoreKitColors.TextPrimary),
+            shapes = Shapes(small = RoundedCornerShape(10.dp), medium = RoundedCornerShape(12.dp), large = RoundedCornerShape(16.dp))
+        ) {
+            Surface(modifier = Modifier.fillMaxSize(), color = CoreKitColors.BgCharcoal, contentColor = CoreKitColors.TextPrimary) {
             when (activeTool) {
                 CoreToolId.CALCULATOR -> {
                     CalculatorScreen(
@@ -177,11 +202,26 @@ fun App() {
                     )
                 }
 
+                CoreToolId.RANDOMIZER -> RandomizerScreen(currentLanguage == AppLanguage.RU) { activeTool = null }
+                CoreToolId.SCANNER -> ScannerScreen(currentLanguage == AppLanguage.RU) { activeTool = null }
+                CoreToolId.MEASUREMENT -> MeasurementScreen(currentLanguage == AppLanguage.RU) { activeTool = null }
+
+                CoreToolId.FLASHLIGHT -> FlashlightScreen(currentLanguage == AppLanguage.RU) { activeTool = null }
+
+                CoreToolId.RECORDER -> RecorderScreen(currentLanguage == AppLanguage.RU) { activeTool = null }
+
+                CoreToolId.PASSWORD -> PasswordScreen(currentLanguage == AppLanguage.RU) { activeTool = null }
+
+                CoreToolId.QR -> QrScreen(currentLanguage == AppLanguage.RU) { activeTool = null }
+
+                CoreToolId.CONVERTER -> ConverterScreen(currentLanguage == AppLanguage.RU, { activeTool = null }, { preview -> liveState = liveState.copy(converterPreview = preview); writeDeskSetting("converterPreview", preview) })
+
                 CoreToolId.CALENDAR -> {
                     CalendarScreen(
                         events = calendarEvents,
-                        onAddEvent = { ev -> calendarEvents = calendarEvents + ev },
-                        onDeleteEvent = { id -> calendarEvents = calendarEvents.filterNot { it.id == id } },
+                        russian = currentLanguage == AppLanguage.RU,
+                        onAddEvent = { ev -> calendarEvents = calendarEvents + ev; saveCalendarEvents(calendarEvents) },
+                        onDeleteEvent = { id -> calendarEvents = calendarEvents.filterNot { it.id == id }; saveCalendarEvents(calendarEvents) },
                         onBack = { activeTool = null }
                     )
                 }
@@ -196,6 +236,7 @@ fun App() {
                             nextEvent = nextEventPreview
                         ),
                         currentLanguage = currentLanguage,
+                        onRestored = onRestored,
                         compact = compact,
                         onCompactChanged = { compact = it },
                         onToggleLanguage = {
@@ -214,6 +255,7 @@ fun App() {
                         }
                     )
                 }
+            }
             }
         }
     }

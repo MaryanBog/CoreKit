@@ -37,7 +37,8 @@ fun CalendarScreen(
     events: List<CalendarEvent>,
     onAddEvent: (CalendarEvent) -> Unit,
     onDeleteEvent: (Long) -> Unit,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    russian: Boolean = false
 ) {
     val accent = CoreKitColors.AmberAccent
     var monthOffset by remember { mutableStateOf(0) }
@@ -49,10 +50,17 @@ fun CalendarScreen(
     var nextEventId by remember { mutableStateOf((events.maxOfOrNull { it.id } ?: 0L) + 1L) }
 
     val weekdays = stringResource(Res.string.cal_weekdays).split(",")
-    val eventsByDate = remember(events) { events.groupBy { it.dateKey } }
-    val selectedDayEvents = remember(eventsByDate, selectedDateKey) {
-        (eventsByDate[selectedDateKey] ?: emptyList()).sortedBy { it.time }
-    }
+    var showUpcoming by remember { mutableStateOf(false) }
+    var details by remember { mutableStateOf(false) }
+    var description by remember { mutableStateOf("") }
+    var endTime by remember { mutableStateOf("") }
+    var allDay by remember { mutableStateOf(false) }
+    var recurrence by remember { mutableStateOf(0) }
+    var colorIndex by remember { mutableStateOf(0) }
+    val palette = listOf(accent, Color(0xFF64B5F6), Color(0xFF81C784), Color(0xFFF06292))
+    val repeatLabels = if (russian) listOf("Нет", "День", "Неделя", "Месяц", "Год") else listOf("None", "Daily", "Weekly", "Monthly", "Yearly")
+    val now = calendarNow()
+    val selectedDayEvents = if (showUpcoming) upcomingCalendarEvents(events, now.take(10), now.takeLast(5)) else events.filter { it.occursOn(selectedDateKey) }.sortedBy { it.time }
 
     val fieldColors = TextFieldDefaults.outlinedTextFieldColors(
         textColor = CoreKitColors.TextPrimary,
@@ -205,7 +213,7 @@ fun CalendarScreen(
 
                             val isSelected = dateKey == selectedDateKey
                             val isToday = dateKey == gridInfo.todayKey
-                            val hasEvents = eventsByDate.containsKey(dateKey)
+                            val hasEvents = events.any { it.occursOn(dateKey) }
 
                             Box(
                                 modifier = Modifier
@@ -285,16 +293,17 @@ fun CalendarScreen(
                     .clip(RoundedCornerShape(10.dp))
                     .background(accent)
                     .clickable {
-                        if (newEventTitle.isNotBlank()) {
+                        if (newEventTitle.isNotBlank() && (allDay || (validEventTime(newEventTime) && (endTime.isBlank() || (validEventTime(endTime) && endTime >= newEventTime))))) {
                             onAddEvent(
                                 CalendarEvent(
                                     id = nextEventId++,
                                     dateKey = selectedDateKey,
-                                    time = newEventTime.ifBlank { "12:00" },
-                                    title = newEventTitle.trim()
+                                    time = if (allDay) "00:00" else newEventTime,
+                                    title = newEventTitle.trim(), description = description, endTime = if (allDay) "" else endTime, allDay = allDay, repeat = recurrence, color = colorIndex
                                 )
                             )
                             newEventTitle = ""
+                            description = ""; endTime = ""; allDay = false; recurrence = 0; colorIndex = 0
                         }
                     }
                     .padding(horizontal = 12.dp),
@@ -311,6 +320,21 @@ fun CalendarScreen(
 
         Spacer(modifier = Modifier.height(8.dp))
 
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TextButton(onClick = { details = true }) { Text(if (russian) "Параметры события" else "Event options", color = accent) }
+            TextButton(onClick = { showUpcoming = !showUpcoming }) { Text(if (showUpcoming) (if (russian) "День" else "Day") else (if (russian) "Предстоящие" else "Upcoming"), color = accent) }
+        }
+        if (details) AlertDialog(onDismissRequest = { details = false }, title = { Text(if (russian) "Параметры события" else "Event options") }, text = {
+            Column {
+                OutlinedTextField(description, { description = it }, label = { Text(if (russian) "Описание" else "Description") })
+                Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(allDay, { allDay = it }); Text(if (russian) "Весь день" else "All day") }
+                if (!allDay) OutlinedTextField(endTime, { if (it.length <= 5) endTime = it }, label = { Text(if (russian) "Конец HH:mm" else "End HH:mm") })
+                Text(if (russian) "Повтор" else "Repeat")
+                repeatLabels.forEachIndexed { i, label -> Row(verticalAlignment = Alignment.CenterVertically) { RadioButton(recurrence == i, { recurrence = i }); Text(label) } }
+                Row { palette.forEachIndexed { i, c -> Box(Modifier.padding(4.dp).size(28.dp).background(c, CircleShape).border(if (colorIndex == i) 3.dp else 0.dp, Color.White, CircleShape).clickable { colorIndex = i }) } }
+            }
+        }, confirmButton = { TextButton(onClick = { details = false }) { Text("OK") } })
+
         // Список событий выбранного дня
         Column(
             modifier = Modifier
@@ -322,7 +346,7 @@ fun CalendarScreen(
                 .padding(10.dp)
         ) {
             Text(
-                text = selectedDateKey,
+                text = if (showUpcoming) (if (russian) "Предстоящие" else "Upcoming") else selectedDateKey,
                 color = accent,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
@@ -358,14 +382,14 @@ fun CalendarScreen(
                                 modifier = Modifier.weight(1f)
                             ) {
                                 Text(
-                                    text = ev.time,
-                                    color = accent,
+                                    text = (if (showUpcoming) ev.dateKey + " " else "") + (if (ev.allDay) (if (russian) "Весь день" else "All day") else ev.time + if (ev.endTime.isNotBlank()) "–${ev.endTime}" else ""),
+                                    color = palette.getOrElse(ev.color) { accent },
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.ExtraBold
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = ev.title,
+                                    text = ev.title + if (ev.description.isNotBlank()) " · ${ev.description}" else "",
                                     color = CoreKitColors.TextPrimary,
                                     fontSize = 13.sp,
                                     maxLines = 1,

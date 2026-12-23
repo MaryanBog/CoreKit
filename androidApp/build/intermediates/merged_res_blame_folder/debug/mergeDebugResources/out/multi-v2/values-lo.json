@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.lockrion.corekit.androidApp-mergeDebugResources-42:/values-lo/values-lo.xml",
+            "outputFile": "com.lockrion.corekit.androidApp-mergeDebugResources-43:/values-lo/values-lo.xml",
             "map": [
                 {
                     "source": "C:\\Users\\m7823\\.gradle\\caches\\8.11.1\\transforms\\67dc7ac386626146ada973ba80465647\\transformed\\foundation-release\\res\\values-lo\\values-lo.xml",

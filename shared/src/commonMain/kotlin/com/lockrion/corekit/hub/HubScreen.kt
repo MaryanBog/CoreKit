@@ -73,6 +73,7 @@ fun HubScreen(
     liveState: HubLivePreviewState,
     currentLanguage: AppLanguage,
     compact: Boolean,
+    onRestored: () -> Unit,
     onCompactChanged: (Boolean) -> Unit,
     onToggleLanguage: () -> Unit,
     onToolsReordered: (List<CoreToolCard>) -> Unit,
@@ -125,6 +126,8 @@ fun HubScreen(
                     Text(label("Manage tools", "Управление модулями"), color = CoreKitColors.EmeraldPrimary)
                     tools.forEach { tool ->
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            CoreToolIcon(tool.id, tool.accentColor, Modifier.size(24.dp))
+                            Spacer(Modifier.width(12.dp))
                             Text(stringResource(tool.titleRes), Modifier.weight(1f), color = CoreKitColors.TextPrimary)
                             Switch(colors = SwitchDefaults.colors(checkedThumbColor = CoreKitColors.EmeraldPrimary), checked = tool.isVisible, onCheckedChange = { onToggleVisibility(tool.id) })
                         }
@@ -132,6 +135,11 @@ fun HubScreen(
                     TextButton(onClick = { confirmReset = true }) {
                         Text(label("Reset workspace", "Восстановить рабочий стол"))
                     }
+                    Divider(color = CoreKitColors.BorderMuted)
+                    BackupSettings(ru, onRestored)
+                    Divider(color = CoreKitColors.BorderMuted)
+                    Text(label("About COREKIT", "О COREKIT"), color = CoreKitColors.EmeraldPrimary)
+                    Text(label("12 offline tools • Version 1.0", "12 автономных инструментов • Версия 1.0"), color = CoreKitColors.TextSecondary)
                 }
             } else if (visible.isEmpty()) {
                 Text(stringResource(Res.string.all_cards_hidden), color = CoreKitColors.TextSecondary)
@@ -172,8 +180,9 @@ fun HubScreen(
                                     LivePreviewContent(tool, preview, false)
                                 }
                             }
-                            Text(when (tool.id) { CoreToolId.CALCULATOR -> "±"; CoreToolId.CLOCK -> "◷"; CoreToolId.NOTES -> "≡"; CoreToolId.CALENDAR -> "▦" }, color = tool.accentColor, fontSize = 22.sp)
-                            Text(stringResource(tool.titleRes), color = CoreKitColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp, textAlign = TextAlign.Center)
+                            CoreToolIcon(tool.id, tool.accentColor, Modifier.size(if (compact) 30.dp else 28.dp))
+                            Spacer(Modifier.height(4.dp))
+                            Text(stringResource(tool.titleRes), color = CoreKitColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }
@@ -190,6 +199,14 @@ private fun LivePreviewContent(
     isCompact: Boolean
 ) {
     when (tool.id) {
+        CoreToolId.RANDOMIZER -> Text(stringResource(Res.string.tool_randomizer_sub), color = tool.accentColor, textAlign = TextAlign.Center)
+        CoreToolId.SCANNER -> Text(stringResource(Res.string.tool_scanner_sub), color = tool.accentColor, textAlign = TextAlign.Center)
+        CoreToolId.MEASUREMENT -> Text(stringResource(Res.string.tool_measurement_sub), color = tool.accentColor, textAlign = TextAlign.Center)
+        CoreToolId.FLASHLIGHT -> Text(stringResource(Res.string.tool_flashlight_sub), color = tool.accentColor, textAlign = TextAlign.Center)
+        CoreToolId.RECORDER -> Text(stringResource(Res.string.tool_recorder_sub), color = tool.accentColor, textAlign = TextAlign.Center)
+        CoreToolId.PASSWORD -> Text("••••••••", color = tool.accentColor, textAlign = TextAlign.Center)
+        CoreToolId.QR -> Text(stringResource(Res.string.tool_qr_sub), color = tool.accentColor, textAlign = TextAlign.Center)
+        CoreToolId.CONVERTER -> Text(liveState.converterPreview, color = tool.accentColor, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
         CoreToolId.CLOCK -> {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Row(verticalAlignment = Alignment.Bottom) {
