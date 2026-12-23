@@ -1,0 +1,70 @@
+[
+    {
+        "merged": "com.lockrion.corekit.androidApp-debug-44:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.lockrion.corekit.androidApp-androidMain-46:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.lockrion.corekit.androidApp-debug-44:/mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "com.lockrion.corekit.androidApp-androidMain-46:/mipmap-mdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.lockrion.corekit.androidApp-debug-44:/mipmap-xxhdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.lockrion.corekit.androidApp-androidMain-46:/mipmap-xxhdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.lockrion.corekit.androidApp-debug-44:/mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "com.lockrion.corekit.androidApp-androidMain-46:/mipmap-mdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.lockrion.corekit.androidApp-debug-44:/mipmap-xhdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.lockrion.corekit.androidApp-androidMain-46:/mipmap-xhdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.lockrion.corekit.androidApp-debug-44:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.lockrion.corekit.androidApp-androidMain-46:/mipmap-xxhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.lockrion.corekit.androidApp-debug-44:/mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "com.lockrion.corekit.androidApp-androidMain-46:/mipmap-xxhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.lockrion.corekit.androidApp-debug-44:/mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "com.lockrion.corekit.androidApp-androidMain-46:/mipmap-xhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.lockrion.corekit.androidApp-debug-44:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.lockrion.corekit.androidApp-androidMain-46:/mipmap-xxxhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.lockrion.corekit.androidApp-debug-44:/mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "com.lockrion.corekit.androidApp-androidMain-46:/mipmap-hdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.lockrion.corekit.androidApp-debug-44:/mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "com.lockrion.corekit.androidApp-androidMain-46:/mipmap-xhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.lockrion.corekit.androidApp-debug-44:/mipmap-xxxhdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.lockrion.corekit.androidApp-androidMain-46:/mipmap-xxxhdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.lockrion.corekit.androidApp-debug-44:/mipmap-mdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.lockrion.corekit.androidApp-androidMain-46:/mipmap-mdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.lockrion.corekit.androidApp-debug-44:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.lockrion.corekit.androidApp-androidMain-46:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.lockrion.corekit.androidApp-debug-44:/mipmap-hdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.lockrion.corekit.androidApp-androidMain-46:/mipmap-hdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.lockrion.corekit.androidApp-debug-44:/mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "com.lockrion.corekit.androidApp-androidMain-46:/mipmap-xxxhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.lockrion.corekit.androidApp-debug-44:/mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "com.lockrion.corekit.androidApp-androidMain-46:/mipmap-hdpi/ic_launcher_round.webp"
+    }
+]
