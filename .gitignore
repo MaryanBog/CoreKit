@@ -9,3 +9,26 @@
 .cxx
 *.jks
 *.keystore
+
+# Gradle and build outputs
+.gradle/
+**/build/
+**/release/
+
+# Android signing keys
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+keystore.properties
+key.properties
+signing.properties
+local.properties
+
+# Android packages
+*.apk
+*.aab
+*.ap_
+*.dm

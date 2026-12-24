@@ -1,3 +1,0 @@
-com.lockrion.corekit.common
-xml corekit_recording_paths
-xml corekit_scan_paths
