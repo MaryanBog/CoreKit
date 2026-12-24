@@ -81,6 +81,18 @@ private object CommonMainString0 {
   public val calc_no_history: StringResource by 
       lazy { init_calc_no_history() }
 
+  public val clock_city_add: StringResource by 
+      lazy { init_clock_city_add() }
+
+  public val clock_city_edit: StringResource by 
+      lazy { init_clock_city_edit() }
+
+  public val clock_city_empty: StringResource by 
+      lazy { init_clock_city_empty() }
+
+  public val clock_city_search: StringResource by 
+      lazy { init_clock_city_search() }
+
   public val clock_custom_seconds: StringResource by 
       lazy { init_clock_custom_seconds() }
 
@@ -123,6 +135,27 @@ private object CommonMainString0 {
   public val clock_world: StringResource by 
       lazy { init_clock_world() }
 
+  public val core_all: StringResource by 
+      lazy { init_core_all() }
+
+  public val core_checklists: StringResource by 
+      lazy { init_core_checklists() }
+
+  public val core_copy_result: StringResource by 
+      lazy { init_core_copy_result() }
+
+  public val core_grid_view: StringResource by 
+      lazy { init_core_grid_view() }
+
+  public val core_list_view: StringResource by 
+      lazy { init_core_list_view() }
+
+  public val core_new_checklist: StringResource by 
+      lazy { init_core_new_checklist() }
+
+  public val core_notes: StringResource by 
+      lazy { init_core_notes() }
+
   public val desk_online: StringResource by 
       lazy { init_desk_online() }
 
@@ -164,6 +197,12 @@ private object CommonMainString0 {
 
   public val notes_empty: StringResource by 
       lazy { init_notes_empty() }
+
+  public val notes_empty_checklists: StringResource by 
+      lazy { init_notes_empty_checklists() }
+
+  public val notes_empty_hint: StringResource by 
+      lazy { init_notes_empty_hint() }
 
   public val notes_mode_list: StringResource by 
       lazy { init_notes_mode_list() }
@@ -642,6 +681,64 @@ private fun init_calc_no_history(): StringResource = org.jetbrains.compose.resou
     )
 )
 
+internal val Res.string.clock_city_add: StringResource
+  get() = CommonMainString0.clock_city_add
+
+private fun init_clock_city_add(): StringResource = org.jetbrains.compose.resources.StringResource(
+  "string:clock_city_add", "clock_city_add",
+    setOf(
+     
+    org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
+    ), "values-ru/strings.commonMain.cvr", 1437, 58),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1021,
+    34),
+    )
+)
+
+internal val Res.string.clock_city_edit: StringResource
+  get() = CommonMainString0.clock_city_edit
+
+private fun init_clock_city_edit(): StringResource = org.jetbrains.compose.resources.StringResource(
+  "string:clock_city_edit", "clock_city_edit",
+    setOf(
+     
+    org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
+    ), "values-ru/strings.commonMain.cvr", 1496, 47),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1056,
+    31),
+    )
+)
+
+internal val Res.string.clock_city_empty: StringResource
+  get() = CommonMainString0.clock_city_empty
+
+private fun init_clock_city_empty(): StringResource =
+    org.jetbrains.compose.resources.StringResource(
+  "string:clock_city_empty", "clock_city_empty",
+    setOf(
+     
+    org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
+    ), "values-ru/strings.commonMain.cvr", 1544, 68),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1088,
+    48),
+    )
+)
+
+internal val Res.string.clock_city_search: StringResource
+  get() = CommonMainString0.clock_city_search
+
+private fun init_clock_city_search(): StringResource =
+    org.jetbrains.compose.resources.StringResource(
+  "string:clock_city_search", "clock_city_search",
+    setOf(
+     
+    org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
+    ), "values-ru/strings.commonMain.cvr", 1613, 57),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1137,
+    41),
+    )
+)
+
 internal val Res.string.clock_custom_seconds: StringResource
   get() = CommonMainString0.clock_custom_seconds
 
@@ -651,8 +748,8 @@ private fun init_clock_custom_seconds(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 1437, 48),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1021,
+    ), "values-ru/strings.commonMain.cvr", 1671, 48),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1179,
     40),
     )
 )
@@ -666,8 +763,8 @@ private fun init_clock_hub_alarm_prefix(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 1486, 54),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1062,
+    ), "values-ru/strings.commonMain.cvr", 1720, 54),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1220,
     38),
     )
 )
@@ -681,8 +778,8 @@ private fun init_clock_hub_timer_prefix(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 1541, 46),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1101,
+    ), "values-ru/strings.commonMain.cvr", 1775, 46),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1259,
     38),
     )
 )
@@ -695,8 +792,8 @@ private fun init_clock_lap(): StringResource = org.jetbrains.compose.resources.S
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 1625, 29),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1169,
+    ), "values-ru/strings.commonMain.cvr", 1859, 29),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1327,
     21),
     )
 )
@@ -710,8 +807,8 @@ private fun init_clock_lap_prefix(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 1588, 36),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1140,
+    ), "values-ru/strings.commonMain.cvr", 1822, 36),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1298,
     28),
     )
 )
@@ -724,8 +821,8 @@ private fun init_clock_pause(): StringResource = org.jetbrains.compose.resources
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 1655, 35),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1191,
+    ), "values-ru/strings.commonMain.cvr", 1889, 35),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1349,
     27),
     )
 )
@@ -738,8 +835,8 @@ private fun init_clock_reset(): StringResource = org.jetbrains.compose.resources
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 1691, 35),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1219,
+    ), "values-ru/strings.commonMain.cvr", 1925, 35),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1377,
     27),
     )
 )
@@ -752,8 +849,8 @@ private fun init_clock_start(): StringResource = org.jetbrains.compose.resources
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 1727, 35),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1247,
+    ), "values-ru/strings.commonMain.cvr", 1961, 35),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1405,
     27),
     )
 )
@@ -766,8 +863,8 @@ private fun init_clock_tab_alarm(): StringResource = org.jetbrains.compose.resou
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 1763, 47),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1275,
+    ), "values-ru/strings.commonMain.cvr", 1997, 47),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1433,
     31),
     )
 )
@@ -781,8 +878,8 @@ private fun init_clock_tab_stopwatch(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 1811, 55),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1307,
+    ), "values-ru/strings.commonMain.cvr", 2045, 55),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1465,
     39),
     )
 )
@@ -795,8 +892,8 @@ private fun init_clock_tab_time(): StringResource = org.jetbrains.compose.resour
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 1907, 38),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1379,
+    ), "values-ru/strings.commonMain.cvr", 2141, 38),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1537,
     30),
     )
 )
@@ -809,8 +906,8 @@ private fun init_clock_tab_timer(): StringResource = org.jetbrains.compose.resou
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 1867, 39),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1347,
+    ), "values-ru/strings.commonMain.cvr", 2101, 39),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1505,
     31),
     )
 )
@@ -824,8 +921,8 @@ private fun init_clock_timer_done(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 1946, 56),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1410,
+    ), "values-ru/strings.commonMain.cvr", 2180, 56),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1568,
     40),
     )
 )
@@ -838,9 +935,109 @@ private fun init_clock_world(): StringResource = org.jetbrains.compose.resources
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2003, 27),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1451,
+    ), "values-ru/strings.commonMain.cvr", 2237, 27),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1609,
     27),
+    )
+)
+
+internal val Res.string.core_all: StringResource
+  get() = CommonMainString0.core_all
+
+private fun init_core_all(): StringResource = org.jetbrains.compose.resources.StringResource(
+  "string:core_all", "core_all",
+    setOf(
+     
+    org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
+    ), "values-ru/strings.commonMain.cvr", 2265, 24),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1637,
+    20),
+    )
+)
+
+internal val Res.string.core_checklists: StringResource
+  get() = CommonMainString0.core_checklists
+
+private fun init_core_checklists(): StringResource = org.jetbrains.compose.resources.StringResource(
+  "string:core_checklists", "core_checklists",
+    setOf(
+     
+    org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
+    ), "values-ru/strings.commonMain.cvr", 2290, 39),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1658,
+    39),
+    )
+)
+
+internal val Res.string.core_copy_result: StringResource
+  get() = CommonMainString0.core_copy_result
+
+private fun init_core_copy_result(): StringResource =
+    org.jetbrains.compose.resources.StringResource(
+  "string:core_copy_result", "core_copy_result",
+    setOf(
+     
+    org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
+    ), "values-ru/strings.commonMain.cvr", 2330, 52),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1698,
+    40),
+    )
+)
+
+internal val Res.string.core_grid_view: StringResource
+  get() = CommonMainString0.core_grid_view
+
+private fun init_core_grid_view(): StringResource = org.jetbrains.compose.resources.StringResource(
+  "string:core_grid_view", "core_grid_view",
+    setOf(
+     
+    org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
+    ), "values-ru/strings.commonMain.cvr", 2383, 38),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1739,
+    30),
+    )
+)
+
+internal val Res.string.core_list_view: StringResource
+  get() = CommonMainString0.core_list_view
+
+private fun init_core_list_view(): StringResource = org.jetbrains.compose.resources.StringResource(
+  "string:core_list_view", "core_list_view",
+    setOf(
+     
+    org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
+    ), "values-ru/strings.commonMain.cvr", 2422, 38),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1770,
+    30),
+    )
+)
+
+internal val Res.string.core_new_checklist: StringResource
+  get() = CommonMainString0.core_new_checklist
+
+private fun init_core_new_checklist(): StringResource =
+    org.jetbrains.compose.resources.StringResource(
+  "string:core_new_checklist", "core_new_checklist",
+    setOf(
+     
+    org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
+    ), "values-ru/strings.commonMain.cvr", 2461, 42),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1801,
+    38),
+    )
+)
+
+internal val Res.string.core_notes: StringResource
+  get() = CommonMainString0.core_notes
+
+private fun init_core_notes(): StringResource = org.jetbrains.compose.resources.StringResource(
+  "string:core_notes", "core_notes",
+    setOf(
+     
+    org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
+    ), "values-ru/strings.commonMain.cvr", 2504, 38),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1840,
+    26),
     )
 )
 
@@ -852,8 +1049,8 @@ private fun init_desk_online(): StringResource = org.jetbrains.compose.resources
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2031, 47),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1479,
+    ), "values-ru/strings.commonMain.cvr", 2543, 47),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1867,
     35),
     )
 )
@@ -866,8 +1063,8 @@ private fun init_done(): StringResource = org.jetbrains.compose.resources.String
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2079, 28),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1515,
+    ), "values-ru/strings.commonMain.cvr", 2591, 28),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1903,
     20),
     )
 )
@@ -880,8 +1077,8 @@ private fun init_edit_desk_hint(): StringResource = org.jetbrains.compose.resour
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2108, 106),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1536,
+    ), "values-ru/strings.commonMain.cvr", 2620, 106),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1924,
     66),
     )
 )
@@ -894,8 +1091,8 @@ private fun init_local_time(): StringResource = org.jetbrains.compose.resources.
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2215, 54),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1603,
+    ), "values-ru/strings.commonMain.cvr", 2727, 54),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1991,
     34),
     )
 )
@@ -908,8 +1105,8 @@ private fun init_menu_edit_desk(): StringResource = org.jetbrains.compose.resour
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2270, 58),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1638,
+    ), "values-ru/strings.commonMain.cvr", 2782, 58),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2026,
     42),
     )
 )
@@ -922,8 +1119,8 @@ private fun init_menu_language(): StringResource = org.jetbrains.compose.resourc
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2329, 37),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1681,
+    ), "values-ru/strings.commonMain.cvr", 2841, 37),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2069,
     37),
     )
 )
@@ -936,8 +1133,8 @@ private fun init_menu_settings(): StringResource = org.jetbrains.compose.resourc
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2367, 45),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1719,
+    ), "values-ru/strings.commonMain.cvr", 2879, 45),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2107,
     33),
     )
 )
@@ -951,8 +1148,8 @@ private fun init_notes_add_task_hint(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2413, 79),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1753,
+    ), "values-ru/strings.commonMain.cvr", 2925, 79),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2141,
     55),
     )
 )
@@ -965,8 +1162,8 @@ private fun init_notes_body_hint(): StringResource = org.jetbrains.compose.resou
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2493, 63),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1809,
+    ), "values-ru/strings.commonMain.cvr", 3005, 63),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2197,
     43),
     )
 )
@@ -979,8 +1176,8 @@ private fun init_notes_cancel(): StringResource = org.jetbrains.compose.resource
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2557, 36),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1853,
+    ), "values-ru/strings.commonMain.cvr", 3069, 36),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2241,
     28),
     )
 )
@@ -993,8 +1190,8 @@ private fun init_notes_copy(): StringResource = org.jetbrains.compose.resources.
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2594, 46),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1882,
+    ), "values-ru/strings.commonMain.cvr", 3106, 46),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2270,
     26),
     )
 )
@@ -1007,8 +1204,8 @@ private fun init_notes_delete(): StringResource = org.jetbrains.compose.resource
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2710, 40),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1962,
+    ), "values-ru/strings.commonMain.cvr", 3222, 40),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2350,
     28),
     )
 )
@@ -1022,8 +1219,8 @@ private fun init_notes_delete_confirm(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2641, 68),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1909,
+    ), "values-ru/strings.commonMain.cvr", 3153, 68),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2297,
     52),
     )
 )
@@ -1036,9 +1233,39 @@ private fun init_notes_empty(): StringResource = org.jetbrains.compose.resources
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2751, 107),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 1991,
-    71),
+    ), "values-ru/strings.commonMain.cvr", 3427, 59),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2495,
+    35),
+    )
+)
+
+internal val Res.string.notes_empty_checklists: StringResource
+  get() = CommonMainString0.notes_empty_checklists
+
+private fun init_notes_empty_checklists(): StringResource =
+    org.jetbrains.compose.resources.StringResource(
+  "string:notes_empty_checklists", "notes_empty_checklists",
+    setOf(
+     
+    org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
+    ), "values-ru/strings.commonMain.cvr", 3263, 70),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2379,
+    54),
+    )
+)
+
+internal val Res.string.notes_empty_hint: StringResource
+  get() = CommonMainString0.notes_empty_hint
+
+private fun init_notes_empty_hint(): StringResource =
+    org.jetbrains.compose.resources.StringResource(
+  "string:notes_empty_hint", "notes_empty_hint",
+    setOf(
+     
+    org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
+    ), "values-ru/strings.commonMain.cvr", 3334, 92),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2434,
+    60),
     )
 )
 
@@ -1050,8 +1277,8 @@ private fun init_notes_mode_list(): StringResource = org.jetbrains.compose.resou
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2859, 39),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2063,
+    ), "values-ru/strings.commonMain.cvr", 3487, 39),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2531,
     35),
     )
 )
@@ -1064,8 +1291,8 @@ private fun init_notes_mode_text(): StringResource = org.jetbrains.compose.resou
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2899, 39),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2099,
+    ), "values-ru/strings.commonMain.cvr", 3527, 39),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2567,
     31),
     )
 )
@@ -1078,9 +1305,9 @@ private fun init_notes_new_btn(): StringResource = org.jetbrains.compose.resourc
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2939, 45),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2131,
-    37),
+    ), "values-ru/strings.commonMain.cvr", 3567, 41),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2599,
+    29),
     )
 )
 
@@ -1093,8 +1320,8 @@ private fun init_notes_no_results(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 2985, 68),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2169,
+    ), "values-ru/strings.commonMain.cvr", 3609, 68),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2629,
     48),
     )
 )
@@ -1107,8 +1334,8 @@ private fun init_notes_pin(): StringResource = org.jetbrains.compose.resources.S
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 3103, 41),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2247,
+    ), "values-ru/strings.commonMain.cvr", 3727, 41),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2707,
     21),
     )
 )
@@ -1121,8 +1348,8 @@ private fun init_notes_pinned(): StringResource = org.jetbrains.compose.resource
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 3054, 48),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2218,
+    ), "values-ru/strings.commonMain.cvr", 3678, 48),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2678,
     28),
     )
 )
@@ -1135,8 +1362,8 @@ private fun init_notes_save(): StringResource = org.jetbrains.compose.resources.
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 3145, 42),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2269,
+    ), "values-ru/strings.commonMain.cvr", 3769, 42),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2729,
     26),
     )
 )
@@ -1149,8 +1376,8 @@ private fun init_notes_search(): StringResource = org.jetbrains.compose.resource
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 3188, 56),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2296,
+    ), "values-ru/strings.commonMain.cvr", 3812, 56),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2756,
     36),
     )
 )
@@ -1163,8 +1390,8 @@ private fun init_notes_share(): StringResource = org.jetbrains.compose.resources
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 3245, 47),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2333,
+    ), "values-ru/strings.commonMain.cvr", 3869, 47),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2793,
     27),
     )
 )
@@ -1178,8 +1405,8 @@ private fun init_notes_sort_created(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 3293, 78),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2361,
+    ), "values-ru/strings.commonMain.cvr", 3917, 78),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2821,
     46),
     )
 )
@@ -1193,8 +1420,8 @@ private fun init_notes_sort_updated(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 3372, 82),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2408,
+    ), "values-ru/strings.commonMain.cvr", 3996, 82),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2868,
     42),
     )
 )
@@ -1208,8 +1435,8 @@ private fun init_notes_title_hint(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 3455, 52),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2451,
+    ), "values-ru/strings.commonMain.cvr", 4079, 52),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2911,
     36),
     )
 )
@@ -1223,8 +1450,8 @@ private fun init_preview_no_events(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 3508, 53),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2488,
+    ), "values-ru/strings.commonMain.cvr", 4132, 53),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2948,
     37),
     )
 )
@@ -1238,8 +1465,8 @@ private fun init_preview_note_snippet(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 3562, 104),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2526,
+    ), "values-ru/strings.commonMain.cvr", 4186, 104),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2986,
     64),
     )
 )
@@ -1253,8 +1480,8 @@ private fun init_preview_note_title(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 3667, 66),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2591,
+    ), "values-ru/strings.commonMain.cvr", 4291, 66),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3051,
     42),
     )
 )
@@ -1268,8 +1495,8 @@ private fun init_select_tool_hint(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 3734, 96),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2634,
+    ), "values-ru/strings.commonMain.cvr", 4358, 96),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3094,
     60),
     )
 )
@@ -1282,8 +1509,8 @@ private fun init_tool_calc_sub(): StringResource = org.jetbrains.compose.resourc
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 3831, 93),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2695,
+    ), "values-ru/strings.commonMain.cvr", 4455, 93),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3155,
     57),
     )
 )
@@ -1296,8 +1523,8 @@ private fun init_tool_calc_title(): StringResource = org.jetbrains.compose.resou
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 3925, 55),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2753,
+    ), "values-ru/strings.commonMain.cvr", 4549, 55),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3213,
     39),
     )
 )
@@ -1311,8 +1538,8 @@ private fun init_tool_calendar_sub(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 3981, 89),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2793,
+    ), "values-ru/strings.commonMain.cvr", 4605, 89),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3253,
     53),
     )
 )
@@ -1326,8 +1553,8 @@ private fun init_tool_calendar_title(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 4071, 51),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2847,
+    ), "values-ru/strings.commonMain.cvr", 4695, 51),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3307,
     39),
     )
 )
@@ -1340,8 +1567,8 @@ private fun init_tool_clock_sub(): StringResource = org.jetbrains.compose.resour
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 4123, 86),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2887,
+    ), "values-ru/strings.commonMain.cvr", 4747, 86),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3347,
     62),
     )
 )
@@ -1355,8 +1582,8 @@ private fun init_tool_clock_title(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 4210, 36),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2950,
+    ), "values-ru/strings.commonMain.cvr", 4834, 36),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3410,
     32),
     )
 )
@@ -1370,8 +1597,8 @@ private fun init_tool_converter_sub(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 4247, 66),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 2983,
+    ), "values-ru/strings.commonMain.cvr", 4871, 66),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3443,
     50),
     )
 )
@@ -1385,8 +1612,8 @@ private fun init_tool_converter_title(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 4314, 52),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3034,
+    ), "values-ru/strings.commonMain.cvr", 4938, 52),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3494,
     40),
     )
 )
@@ -1400,8 +1627,8 @@ private fun init_tool_flashlight_sub(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 4367, 47),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3075,
+    ), "values-ru/strings.commonMain.cvr", 4991, 47),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3535,
     43),
     )
 )
@@ -1415,8 +1642,8 @@ private fun init_tool_flashlight_title(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 4415, 49),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3119,
+    ), "values-ru/strings.commonMain.cvr", 5039, 49),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3579,
     45),
     )
 )
@@ -1430,8 +1657,8 @@ private fun init_tool_measurement_sub(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 4465, 92),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3165,
+    ), "values-ru/strings.commonMain.cvr", 5089, 92),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3625,
     60),
     )
 )
@@ -1445,8 +1672,8 @@ private fun init_tool_measurement_title(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 4558, 54),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3226,
+    ), "values-ru/strings.commonMain.cvr", 5182, 54),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3686,
     46),
     )
 )
@@ -1459,8 +1686,8 @@ private fun init_tool_notes_sub(): StringResource = org.jetbrains.compose.resour
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 4613, 82),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3273,
+    ), "values-ru/strings.commonMain.cvr", 5237, 82),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3733,
     54),
     )
 )
@@ -1474,8 +1701,8 @@ private fun init_tool_notes_title(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 4696, 44),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3328,
+    ), "values-ru/strings.commonMain.cvr", 5320, 44),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3788,
     36),
     )
 )
@@ -1489,8 +1716,8 @@ private fun init_tool_password_sub(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 4741, 69),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3365,
+    ), "values-ru/strings.commonMain.cvr", 5365, 69),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3825,
     49),
     )
 )
@@ -1504,8 +1731,8 @@ private fun init_tool_password_title(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 4811, 43),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3415,
+    ), "values-ru/strings.commonMain.cvr", 5435, 43),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3875,
     39),
     )
 )
@@ -1518,8 +1745,8 @@ private fun init_tool_qr_sub(): StringResource = org.jetbrains.compose.resources
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 4855, 71),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3455,
+    ), "values-ru/strings.commonMain.cvr", 5479, 71),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3915,
     39),
     )
 )
@@ -1532,8 +1759,8 @@ private fun init_tool_qr_title(): StringResource = org.jetbrains.compose.resourc
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 4927, 37),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3495,
+    ), "values-ru/strings.commonMain.cvr", 5551, 37),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3955,
     33),
     )
 )
@@ -1547,8 +1774,8 @@ private fun init_tool_randomizer_sub(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 4965, 111),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3529,
+    ), "values-ru/strings.commonMain.cvr", 5589, 111),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3989,
     75),
     )
 )
@@ -1562,8 +1789,8 @@ private fun init_tool_randomizer_title(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 5077, 69),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3605,
+    ), "values-ru/strings.commonMain.cvr", 5701, 69),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 4065,
     45),
     )
 )
@@ -1577,8 +1804,8 @@ private fun init_tool_recorder_sub(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 5147, 57),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3651,
+    ), "values-ru/strings.commonMain.cvr", 5771, 57),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 4111,
     49),
     )
 )
@@ -1592,8 +1819,8 @@ private fun init_tool_recorder_title(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 5205, 51),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3701,
+    ), "values-ru/strings.commonMain.cvr", 5829, 51),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 4161,
     39),
     )
 )
@@ -1607,8 +1834,8 @@ private fun init_tool_scanner_sub(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 5257, 64),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3741,
+    ), "values-ru/strings.commonMain.cvr", 5881, 64),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 4201,
     40),
     )
 )
@@ -1622,8 +1849,8 @@ private fun init_tool_scanner_title(): StringResource =
     setOf(
      
     org.jetbrains.compose.resources.ResourceItem(setOf(org.jetbrains.compose.resources.LanguageQualifier("ru"),
-    ), "values-ru/strings.commonMain.cvr", 5322, 42),
-      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 3782,
+    ), "values-ru/strings.commonMain.cvr", 5946, 42),
+      org.jetbrains.compose.resources.ResourceItem(setOf(), "values/strings.commonMain.cvr", 4242,
     38),
     )
 )

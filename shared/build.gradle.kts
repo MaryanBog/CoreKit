@@ -28,6 +28,9 @@ kotlin {
                 implementation(compose.components.resources)
             }
         }
+        val commonTest by getting {
+            dependencies { implementation(kotlin("test")) }
+        }
         val androidMain by getting {
             dependencies {
                 api("androidx.activity:activity-compose:1.7.2")
@@ -67,4 +70,21 @@ android {
     kotlin {
         jvmToolchain(17)
     }
+}
+
+tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+    testLogging {
+        events("passed", "failed", "skipped")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
+    addTestListener(object : org.gradle.api.tasks.testing.TestListener {
+        override fun beforeSuite(suite: org.gradle.api.tasks.testing.TestDescriptor) = Unit
+        override fun beforeTest(testDescriptor: org.gradle.api.tasks.testing.TestDescriptor) = Unit
+        override fun afterTest(testDescriptor: org.gradle.api.tasks.testing.TestDescriptor, result: org.gradle.api.tasks.testing.TestResult) = Unit
+        override fun afterSuite(suite: org.gradle.api.tasks.testing.TestDescriptor, result: org.gradle.api.tasks.testing.TestResult) {
+            if (suite.parent == null) {
+                logger.lifecycle("COREKIT | Total: ${result.testCount} | PASS: ${result.successfulTestCount} | FAIL: ${result.failedTestCount} | SKIP: ${result.skippedTestCount}")
+            }
+        }
+    })
 }

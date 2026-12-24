@@ -51,8 +51,8 @@
     <string name="alarm_empty">Будильников пока нет</string>
     <string name="alarm_stop_ringing">ОТКЛЮЧИТЬ ЗВОНОК</string>
 
-    <string name="notes_new_btn">+ ЗАМЕТКА</string>
-    <string name="notes_empty">Заметок пока нет. Нажмите + ЗАМЕТКА.</string>
+    <string name="notes_new_btn">Заметка</string>
+    <string name="notes_empty">Пока нет заметок</string>
     <string name="notes_title_hint">Заголовок...</string>
     <string name="notes_body_hint">Текст заметки...</string>
     <string name="notes_add_task_hint">Новый пункт списка...</string>
@@ -99,4 +99,17 @@
     <string name="tool_scanner_sub">Сканирование / PDF</string>
     <string name="tool_randomizer_title">Случайный выбор</string>
     <string name="tool_randomizer_sub">Числа • Монета • Кубики • Список</string>
+    <string name="core_copy_result">Копировать</string>
+    <string name="core_new_checklist">Список</string>
+    <string name="core_all">Все</string>
+    <string name="core_notes">Заметки</string>
+    <string name="core_checklists">Списки</string>
+    <string name="core_list_view">Список</string>
+    <string name="core_grid_view">Сетка</string>
+    <string name="clock_city_search">Поиск города</string>
+    <string name="clock_city_add">Добавить город</string>
+    <string name="clock_city_edit">Изменить</string>
+    <string name="clock_city_empty">Города не найдены</string>
+    <string name="notes_empty_checklists">Пока нет списков</string>
+    <string name="notes_empty_hint">Создайте заметку или список</string>
 </resources>

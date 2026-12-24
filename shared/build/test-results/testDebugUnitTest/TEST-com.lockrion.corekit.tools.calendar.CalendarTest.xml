@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lockrion.corekit.tools.calendar.CalendarTest" tests="36" skipped="0" failures="0" errors="0" timestamp="2026-12-24T10:41:49" hostname="DESKTOP-SVRANBF" time="0.074">
+  <properties/>
+  <testcase name="editPreservesLegacy" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.001"/>
+  <testcase name="midnight" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.003"/>
+  <testcase name="invalidFormat" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.0"/>
+  <testcase name="allDay" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.0"/>
+  <testcase name="invalidMinute" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.001"/>
+  <testcase name="centuryFebruary" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.007"/>
+  <testcase name="storageUnicode" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.007"/>
+  <testcase name="deleteEvent" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.001"/>
+  <testcase name="beforeStart" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.001"/>
+  <testcase name="nextId" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.0"/>
+  <testcase name="dayFilter" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.002"/>
+  <testcase name="invalidHour" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.0"/>
+  <testcase name="storageRoundTrip" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.001"/>
+  <testcase name="updateEvent" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.001"/>
+  <testcase name="createEvent" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.001"/>
+  <testcase name="deleteUnknown" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.003"/>
+  <testcase name="monthEnd" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.0"/>
+  <testcase name="dailyRepeat" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.0"/>
+  <testcase name="upcomingPastExcluded" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.019"/>
+  <testcase name="weeklyRepeat" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.002"/>
+  <testcase name="weeklyWrongDay" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.0"/>
+  <testcase name="monthlyRepeat" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.001"/>
+  <testcase name="storageEmpty" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.001"/>
+  <testcase name="storageTruncated" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.003"/>
+  <testcase name="emptyDay" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.0"/>
+  <testcase name="editAllDay" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.002"/>
+  <testcase name="nextYear" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.001"/>
+  <testcase name="yearlyRepeat" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.0"/>
+  <testcase name="leapFebruary" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.0"/>
+  <testcase name="storageMalformed" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.0"/>
+  <testcase name="storageTrailingData" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.001"/>
+  <testcase name="lastMinute" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.001"/>
+  <testcase name="ordinaryFebruary" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.001"/>
+  <testcase name="upcomingRepeat" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.0"/>
+  <testcase name="nextDay" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.001"/>
+  <testcase name="dayOrder" classname="com.lockrion.corekit.tools.calendar.CalendarTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

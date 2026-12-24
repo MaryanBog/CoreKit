@@ -44,6 +44,14 @@ data class HubLivePreviewState(
     val lastCalcResult: String = "512"
 )
 
+// Release allowlist: enable additional modules here after verification.
+internal val releasedCoreToolIds = setOf(
+    CoreToolId.CALCULATOR,
+    CoreToolId.CLOCK,
+    CoreToolId.NOTES,
+    CoreToolId.CALENDAR
+)
+
 @OptIn(ExperimentalResourceApi::class)
 fun defaultCoreTools(): List<CoreToolCard> = listOf(
     CoreToolCard(
@@ -78,4 +86,4 @@ fun defaultCoreTools(): List<CoreToolCard> = listOf(
     CoreToolCard(CoreToolId.MEASUREMENT, Res.string.tool_measurement_title, Res.string.tool_measurement_sub, Color(0xFF81C7FF)),
     CoreToolCard(CoreToolId.SCANNER, Res.string.tool_scanner_title, Res.string.tool_scanner_sub, Color(0xFF78D9B0)),
     CoreToolCard(CoreToolId.RANDOMIZER, Res.string.tool_randomizer_title, Res.string.tool_randomizer_sub, Color(0xFFD99AF5))
-)
+).filter { it.id in releasedCoreToolIds }

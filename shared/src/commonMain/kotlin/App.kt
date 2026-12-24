@@ -27,6 +27,9 @@ import com.lockrion.corekit.hub.defaultCoreTools
 import com.lockrion.corekit.i18n.AppLanguage
 import com.lockrion.corekit.i18n.applyAppLocale
 import com.lockrion.corekit.tools.calculator.CalcHistoryItem
+import com.lockrion.corekit.tools.calculator.decodeCalcHistory
+import com.lockrion.corekit.tools.calculator.encodeCalcHistory
+import com.lockrion.corekit.tools.calculator.addCalcHistory
 import com.lockrion.corekit.tools.calculator.CalculatorScreen
 import com.lockrion.corekit.tools.calendar.*
 import com.lockrion.corekit.tools.calendar.CalendarScreen
@@ -34,6 +37,8 @@ import com.lockrion.corekit.tools.calendar.getMonthGridInfo
 import com.lockrion.corekit.tools.clock.ClockScreen
 import com.lockrion.corekit.tools.clock.ClockToolState
 import com.lockrion.corekit.tools.clock.formatTimerSeconds
+import com.lockrion.corekit.tools.notes.upsertNote
+import com.lockrion.corekit.tools.notes.removeNote
 import com.lockrion.corekit.tools.notes.loadNotes
 import com.lockrion.corekit.tools.notes.saveNotes
 import com.lockrion.corekit.tools.notes.CoreNote
@@ -72,13 +77,13 @@ private fun AppContent(onRestored: () -> Unit) {
     }) }
     var liveState by remember { mutableStateOf(HubLivePreviewState(lastCalcExpression = "", lastCalcResult = "0", converterPreview = readDeskSetting("converterPreview") ?: "cm → m")) }
     var activeTool by remember { mutableStateOf<CoreToolId?>(null) }
-    var calcHistory by remember { mutableStateOf<List<CalcHistoryItem>>(readDeskSetting("calcHistory").orEmpty().lineSequence().mapNotNull { line -> val parts = line.split("\t", limit = 2); if (parts.size == 2) CalcHistoryItem(parts[0], parts[1]) else null }.take(30).toList()) }
+    var calcHistory by remember { mutableStateOf<List<CalcHistoryItem>>(decodeCalcHistory(readDeskSetting("calcHistory").orEmpty())) }
     var clockState by remember { mutableStateOf(ClockToolState(alarms = loadClockAlarms(), timerTotalSec = readDeskSetting("clockDuration")?.toIntOrNull()?.coerceIn(1, 359999) ?: 300, timerRemainingSec = readDeskSetting("clockDuration")?.toIntOrNull()?.coerceIn(1, 359999) ?: 300)) }
     var notes by remember { mutableStateOf<List<CoreNote>>(loadNotes()) }
     var calendarEvents by remember { mutableStateOf<List<CalendarEvent>>(loadCalendarEvents()) }
 
     LaunchedEffect(calcHistory) {
-        writeDeskSetting("calcHistory", calcHistory.joinToString("\n") { it.expression + "\t" + it.result })
+        writeDeskSetting("calcHistory", encodeCalcHistory(calcHistory))
         liveState = liveState.copy(lastCalcExpression = calcHistory.firstOrNull()?.expression.orEmpty(), lastCalcResult = calcHistory.firstOrNull()?.result ?: "0")
     }
 
@@ -157,7 +162,7 @@ private fun AppContent(onRestored: () -> Unit) {
                         history = calcHistory,
                         russian = currentLanguage == AppLanguage.RU,
                         onAddHistory = { item ->
-                            calcHistory = listOf(item) + calcHistory.take(29)
+                            calcHistory = addCalcHistory(calcHistory, item)
                             liveState = liveState.copy(
                                 lastCalcExpression = item.expression,
                                 lastCalcResult = item.result
@@ -186,16 +191,11 @@ private fun AppContent(onRestored: () -> Unit) {
                     NotesScreen(
                         notes = notes,
                         onSaveNote = { saved ->
-                            val exists = notes.any { it.id == saved.id }
-                            notes = if (exists) {
-                                notes.map { if (it.id == saved.id) saved else it }
-                            } else {
-                                listOf(saved) + notes
-                            }
+                            notes = upsertNote(notes, saved)
                             saveNotes(notes)
                         },
                         onDeleteNote = { id ->
-                            notes = notes.filterNot { it.id == id }
+                            notes = removeNote(notes, id)
                             saveNotes(notes)
                         },
                         onBack = { activeTool = null }
@@ -221,7 +221,8 @@ private fun AppContent(onRestored: () -> Unit) {
                         events = calendarEvents,
                         russian = currentLanguage == AppLanguage.RU,
                         onAddEvent = { ev -> calendarEvents = calendarEvents + ev; saveCalendarEvents(calendarEvents) },
-                        onDeleteEvent = { id -> calendarEvents = calendarEvents.filterNot { it.id == id }; saveCalendarEvents(calendarEvents) },
+                        onUpdateEvent = { ev -> calendarEvents = updateCalendarEvent(calendarEvents, ev); saveCalendarEvents(calendarEvents) },
+                        onDeleteEvent = { id -> calendarEvents = removeCalendarEvent(calendarEvents, id); saveCalendarEvents(calendarEvents) },
                         onBack = { activeTool = null }
                     )
                 }

@@ -51,8 +51,8 @@
     <string name="alarm_empty">No alarms set</string>
     <string name="alarm_stop_ringing">STOP ALARM SOUND</string>
 
-    <string name="notes_new_btn">+ NEW NOTE</string>
-    <string name="notes_empty">No notes yet. Tap + NEW NOTE to start.</string>
+    <string name="notes_new_btn">Note</string>
+    <string name="notes_empty">No notes yet</string>
     <string name="notes_title_hint">Title...</string>
     <string name="notes_body_hint">Write a note...</string>
     <string name="notes_add_task_hint">New checklist item...</string>
@@ -99,4 +99,17 @@
     <string name="tool_scanner_sub">Scan / PDF</string>
     <string name="tool_randomizer_title">Randomizer</string>
     <string name="tool_randomizer_sub">Numbers • Coin • Dice • List</string>
+    <string name="core_copy_result">Copy result</string>
+    <string name="core_new_checklist">Checklist</string>
+    <string name="core_all">All</string>
+    <string name="core_notes">Notes</string>
+    <string name="core_checklists">Checklists</string>
+    <string name="core_list_view">List</string>
+    <string name="core_grid_view">Grid</string>
+    <string name="clock_city_search">Search city</string>
+    <string name="clock_city_add">Add city</string>
+    <string name="clock_city_edit">Edit</string>
+    <string name="clock_city_empty">No matching cities</string>
+    <string name="notes_empty_checklists">No checklists yet</string>
+    <string name="notes_empty_hint">Create a note or checklist</string>
 </resources>

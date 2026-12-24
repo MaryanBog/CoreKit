@@ -13,3 +13,5 @@ actual fun nextAlarmMinutes(alarm: CoreAlarm): Int {
     val minute = (now.getOrNull(0)?.toIntOrNull() ?: 0) * 60 + (now.getOrNull(1)?.toIntOrNull() ?: 0)
     return (alarm.hour * 60 + alarm.minute - minute + 1440) % 1440
 }
+
+actual fun isClockRinging(): Boolean = false

@@ -28,3 +28,24 @@ data class CoreNote(
         }
     }
 }
+
+internal fun visibleNotes(notes: List<CoreNote>, filter: Int): List<CoreNote> =
+    notes.filter { filter == 0 || (filter == 2) == it.isChecklist }
+        .sortedWith(compareByDescending<CoreNote> { it.isPinned }.thenByDescending { it.updatedAt })
+
+internal fun exportNoteText(title: String, body: String, checklist: List<ChecklistItem>, isChecklist: Boolean): String =
+    listOf(title, if (isChecklist) checklist.joinToString("\n") { (if (it.isDone) "[x] " else "[ ] ") + it.text } else body)
+        .filter { it.isNotBlank() }.joinToString("\n\n")
+
+internal fun upsertNote(notes: List<CoreNote>, saved: CoreNote): List<CoreNote> =
+    if (notes.any { it.id == saved.id }) notes.map { if (it.id == saved.id) saved else it } else listOf(saved) + notes
+
+internal fun removeNote(notes: List<CoreNote>, id: Long): List<CoreNote> = notes.filterNot { it.id == id }
+
+internal fun toggleTask(items: List<ChecklistItem>, id: Long): List<ChecklistItem> =
+    items.map { if (it.id == id) it.copy(isDone = !it.isDone) else it }
+
+internal fun removeTask(items: List<ChecklistItem>, id: Long): List<ChecklistItem> = items.filterNot { it.id == id }
+
+internal fun moveTaskUp(items: List<ChecklistItem>, index: Int): List<ChecklistItem> =
+    if (index in 1 until items.size) items.toMutableList().apply { add(index - 1, removeAt(index)) } else items

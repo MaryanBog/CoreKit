@@ -22,11 +22,14 @@ object AndroidAppContextHolder {
 }
 
 object ActiveAlarmRinger {
+    @Volatile var active: Boolean = false
+        private set
     private var ringtone: Ringtone? = null
     private var vibrator: Vibrator? = null
 
     fun start(context: Context, sound: Boolean = true, vibration: Boolean = true) {
         stop()
+        active = true
         if (sound) try {
             val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
                 ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
@@ -58,6 +61,7 @@ object ActiveAlarmRinger {
     }
 
     fun stop() {
+        active = false
         try {
             ringtone?.stop()
         } catch (_: Exception) { }
@@ -175,9 +179,9 @@ actual fun scheduleSystemAlarm(alarm: CoreAlarm) {
     scheduleIntent(context, intent, alarm.id, cal.timeInMillis)
 }
 
-private fun nextAlarmCalendar(alarm: CoreAlarm): Calendar {
-    val now = System.currentTimeMillis()
-    return Calendar.getInstance().apply {
+internal fun nextAlarmCalendar(alarm: CoreAlarm, reference: Calendar = Calendar.getInstance()): Calendar {
+    val now = reference.timeInMillis
+    return (reference.clone() as Calendar).apply {
         set(Calendar.HOUR_OF_DAY, alarm.hour)
         set(Calendar.MINUTE, alarm.minute)
         set(Calendar.SECOND, 0)
@@ -226,4 +230,8 @@ actual fun stopRingingAlarm() {
     nm.cancel(9001)
 }
 
-actual fun worldClockTime(zone: String): String = java.text.SimpleDateFormat("HH:mm", java.util.Locale.ROOT).apply { timeZone = java.util.TimeZone.getTimeZone(zone) }.format(java.util.Date())
+actual fun worldClockTime(zone: String): String = worldClockTimeAt(zone, System.currentTimeMillis())
+
+internal fun worldClockTimeAt(zone: String, millis: Long): String = java.text.SimpleDateFormat("HH:mm", java.util.Locale.ROOT).apply { timeZone = java.util.TimeZone.getTimeZone(zone) }.format(java.util.Date(millis))
+
+actual fun isClockRinging(): Boolean = ActiveAlarmRinger.active

@@ -139,7 +139,7 @@ fun HubScreen(
                     BackupSettings(ru, onRestored)
                     Divider(color = CoreKitColors.BorderMuted)
                     Text(label("About COREKIT", "О COREKIT"), color = CoreKitColors.EmeraldPrimary)
-                    Text(label("12 offline tools • Version 1.0", "12 автономных инструментов • Версия 1.0"), color = CoreKitColors.TextSecondary)
+                    Text(label("${releasedCoreToolIds.size} offline tools • Version 1.0.1", "${releasedCoreToolIds.size} автономных инструментов • Версия 1.0.1"), color = CoreKitColors.TextSecondary)
                 }
             } else if (visible.isEmpty()) {
                 Text(stringResource(Res.string.all_cards_hidden), color = CoreKitColors.TextSecondary)

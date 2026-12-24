@@ -22,3 +22,11 @@ data class MonthGridInfo(
 )
 
 expect fun getMonthGridInfo(yearOffset: Int, monthOffset: Int): MonthGridInfo
+
+internal fun createCalendarEvent(events: List<CalendarEvent>, date: String, time: String, title: String, allDay: Boolean): CalendarEvent =
+    CalendarEvent((events.maxOfOrNull { it.id } ?: 0L) + 1L, date, if (allDay) "00:00" else time, title.trim(), allDay = allDay)
+internal fun editCalendarEvent(original: CalendarEvent, time: String, title: String, allDay: Boolean): CalendarEvent =
+    original.copy(title = title.trim(), time = if (allDay) "00:00" else time, allDay = allDay)
+internal fun updateCalendarEvent(events: List<CalendarEvent>, event: CalendarEvent) = events.map { if (it.id == event.id) event else it }
+internal fun removeCalendarEvent(events: List<CalendarEvent>, id: Long) = events.filterNot { it.id == id }
+internal fun calendarEventsOn(events: List<CalendarEvent>, date: String) = events.filter { it.occursOn(date) }.sortedBy { it.time }

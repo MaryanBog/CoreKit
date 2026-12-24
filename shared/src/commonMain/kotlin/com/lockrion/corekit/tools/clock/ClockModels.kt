@@ -44,7 +44,9 @@ fun formatStopwatchMs(ms: Long): String {
     return "$mm:$ss.$cc"
 }
 
-fun loadClockAlarms(): List<CoreAlarm> = com.lockrion.corekit.hub.readDeskSetting("clockAlarms").orEmpty().lineSequence().mapNotNull { line ->
+fun loadClockAlarms(): List<CoreAlarm> = decodeClockAlarms(com.lockrion.corekit.hub.readDeskSetting("clockAlarms").orEmpty())
+
+internal fun decodeClockAlarms(raw: String): List<CoreAlarm> = raw.lineSequence().mapNotNull { line ->
     val fields = line.split("|", limit = 8)
     if (fields.size != 5 && fields.size != 8) return@mapNotNull null
     val id = fields[0].toIntOrNull() ?: return@mapNotNull null
@@ -55,10 +57,12 @@ fun loadClockAlarms(): List<CoreAlarm> = com.lockrion.corekit.hub.readDeskSettin
 }.toList()
 
 fun saveClockAlarms(alarms: List<CoreAlarm>) {
-    com.lockrion.corekit.hub.writeDeskSetting("clockAlarms", alarms.joinToString("\n") {
-        "${it.id}|${it.hour}|${it.minute}|${it.isEnabled}|${it.days}|${it.sound}|${it.vibration}|${it.label.replace('\n', ' ').replace('\r', ' ')}"
-    })
+    com.lockrion.corekit.hub.writeDeskSetting("clockAlarms", encodeClockAlarms(alarms))
 }
+
+internal fun encodeClockAlarms(alarms: List<CoreAlarm>): String = alarms.joinToString("\n") {
+        "${it.id}|${it.hour}|${it.minute}|${it.isEnabled}|${it.days}|${it.sound}|${it.vibration}|${it.label.replace('\n', ' ').replace('\r', ' ')}"
+    }
 
 fun nextAlarmDelay(alarm: CoreAlarm): Int = nextAlarmMinutes(alarm)
 

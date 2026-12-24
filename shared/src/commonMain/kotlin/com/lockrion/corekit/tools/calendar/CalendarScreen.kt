@@ -4,6 +4,9 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import com.lockrion.corekit.tools.clock.AlarmDialPicker
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -37,6 +40,7 @@ fun CalendarScreen(
     events: List<CalendarEvent>,
     onAddEvent: (CalendarEvent) -> Unit,
     onDeleteEvent: (Long) -> Unit,
+    onUpdateEvent: (CalendarEvent) -> Unit,
     onBack: () -> Unit,
     russian: Boolean = false
 ) {
@@ -45,22 +49,19 @@ fun CalendarScreen(
     val gridInfo = remember(monthOffset) { getMonthGridInfo(0, monthOffset) }
 
     var selectedDateKey by remember { mutableStateOf(gridInfo.todayKey) }
-    var newEventTitle by remember { mutableStateOf("") }
-    var newEventTime by remember { mutableStateOf("12:00") }
-    var nextEventId by remember { mutableStateOf((events.maxOfOrNull { it.id } ?: 0L) + 1L) }
-
+    var editing by remember { mutableStateOf<CalendarEvent?>(null) }
+    var showEditor by remember { mutableStateOf(false) }
     val weekdays = stringResource(Res.string.cal_weekdays).split(",")
-    var showUpcoming by remember { mutableStateOf(false) }
-    var details by remember { mutableStateOf(false) }
-    var description by remember { mutableStateOf("") }
-    var endTime by remember { mutableStateOf("") }
-    var allDay by remember { mutableStateOf(false) }
-    var recurrence by remember { mutableStateOf(0) }
-    var colorIndex by remember { mutableStateOf(0) }
     val palette = listOf(accent, Color(0xFF64B5F6), Color(0xFF81C784), Color(0xFFF06292))
-    val repeatLabels = if (russian) listOf("Нет", "День", "Неделя", "Месяц", "Год") else listOf("None", "Daily", "Weekly", "Monthly", "Yearly")
-    val now = calendarNow()
-    val selectedDayEvents = if (showUpcoming) upcomingCalendarEvents(events, now.take(10), now.takeLast(5)) else events.filter { it.occursOn(selectedDateKey) }.sortedBy { it.time }
+    val selectedDayEvents = calendarEventsOn(events, selectedDateKey)
+    fun changeMonth(delta: Int) {
+        monthOffset += delta
+        val month = getMonthGridInfo(0, monthOffset)
+        selectedDateKey = if (monthOffset == 0) month.todayKey else "${month.year}-${month.month.toString().padStart(2, '0')}-01"
+    }
+    val months = if (russian) listOf("января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря") else listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+    val dateParts = selectedDateKey.split("-")
+    val dateLabel = "${dateParts[2].toInt()} ${months[dateParts[1].toInt()-1]} ${dateParts[0]}"
 
     val fieldColors = TextFieldDefaults.outlinedTextFieldColors(
         textColor = CoreKitColors.TextPrimary,
@@ -79,12 +80,9 @@ fun CalendarScreen(
             .padding(horizontal = 16.dp, vertical = 10.dp)
     ) {
         // Верхняя панель
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+        Box(Modifier.fillMaxWidth().heightIn(min = 44.dp)) {
             Surface(
+                modifier = Modifier.align(Alignment.CenterStart),
                 onClick = onBack,
                 color = CoreKitColors.CardSurface,
                 shape = RoundedCornerShape(10.dp),
@@ -112,6 +110,7 @@ fun CalendarScreen(
             }
 
             Text(
+                modifier = Modifier.align(Alignment.Center),
                 text = stringResource(Res.string.tool_calendar_title),
                 color = accent,
                 fontSize = 14.sp,
@@ -133,7 +132,7 @@ fun CalendarScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = { monthOffset-- }, modifier = Modifier.size(34.dp)) {
+            IconButton(onClick = { changeMonth(-1) }, modifier = Modifier.size(34.dp)) {
                 Icon(Icons.Default.KeyboardArrowLeft, contentDescription = "Prev", tint = accent)
             }
 
@@ -145,26 +144,10 @@ fun CalendarScreen(
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 1.sp
                 )
-                if (monthOffset != 0) {
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = stringResource(Res.string.cal_today),
-                        color = accent,
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(accent.copy(alpha = 0.16f))
-                            .clickable {
-                                monthOffset = 0
-                                selectedDateKey = getMonthGridInfo(0, 0).todayKey
-                            }
-                            .padding(horizontal = 6.dp, vertical = 3.dp)
-                    )
-                }
+
             }
 
-            IconButton(onClick = { monthOffset++ }, modifier = Modifier.size(34.dp)) {
+            IconButton(onClick = { changeMonth(1) }, modifier = Modifier.size(34.dp)) {
                 Icon(Icons.Default.KeyboardArrowRight, contentDescription = "Next", tint = accent)
             }
         }
@@ -175,6 +158,10 @@ fun CalendarScreen(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .pointerInput(monthOffset) {
+                    var drag = 0f
+                    detectHorizontalDragGestures(onDragStart = { drag = 0f }, onDragEnd = { if (drag > 70.dp.toPx()) changeMonth(-1) else if (drag < -70.dp.toPx()) changeMonth(1) }) { change, amount -> change.consume(); drag += amount }
+                }
                 .clip(RoundedCornerShape(16.dp))
                 .background(CoreKitColors.CardSurface)
                 .border(1.dp, CoreKitColors.BorderMuted, RoundedCornerShape(16.dp))
@@ -218,7 +205,7 @@ fun CalendarScreen(
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .height(36.dp)
+                                    .height(44.dp)
                                     .clip(RoundedCornerShape(8.dp))
                                     .background(
                                         when {
@@ -238,8 +225,8 @@ fun CalendarScreen(
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Text(
                                         text = dayNum.toString(),
-                                        color = if (isSelected) CoreKitColors.BgCharcoal else CoreKitColors.TextPrimary,
-                                        fontSize = 12.sp,
+                                        color = if (isSelected) CoreKitColors.BgCharcoal else if (col >= 5) accent else CoreKitColors.TextPrimary,
+                                        fontSize = 14.sp,
                                         fontWeight = if (isSelected || isToday) FontWeight.ExtraBold else FontWeight.Medium
                                     )
                                     if (hasEvents) {
@@ -253,7 +240,7 @@ fun CalendarScreen(
                                 }
                             }
                         } else {
-                            Spacer(modifier = Modifier.weight(1f).height(36.dp))
+                            Spacer(modifier = Modifier.weight(1f).height(44.dp))
                         }
                     }
                 }
@@ -262,152 +249,53 @@ fun CalendarScreen(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        // Быстрое добавление события на выбранную дату
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            OutlinedTextField(
-                value = newEventTime,
-                onValueChange = { if (it.length <= 5) newEventTime = it },
-                singleLine = true,
-                colors = fieldColors,
-                shape = RoundedCornerShape(10.dp),
-                textStyle = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
-                modifier = Modifier.width(74.dp)
-            )
-            OutlinedTextField(
-                value = newEventTitle,
-                onValueChange = { newEventTitle = it },
-                placeholder = { Text(stringResource(Res.string.cal_event_hint), color = CoreKitColors.TextSecondary, fontSize = 12.sp) },
-                singleLine = true,
-                colors = fieldColors,
-                shape = RoundedCornerShape(10.dp),
-                textStyle = TextStyle(fontSize = 13.sp),
-                modifier = Modifier.weight(1f)
-            )
-            Box(
-                modifier = Modifier
-                    .height(52.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(accent)
-                    .clickable {
-                        if (newEventTitle.isNotBlank() && (allDay || (validEventTime(newEventTime) && (endTime.isBlank() || (validEventTime(endTime) && endTime >= newEventTime))))) {
-                            onAddEvent(
-                                CalendarEvent(
-                                    id = nextEventId++,
-                                    dateKey = selectedDateKey,
-                                    time = if (allDay) "00:00" else newEventTime,
-                                    title = newEventTitle.trim(), description = description, endTime = if (allDay) "" else endTime, allDay = allDay, repeat = recurrence, color = colorIndex
-                                )
-                            )
-                            newEventTitle = ""
-                            description = ""; endTime = ""; allDay = false; recurrence = 0; colorIndex = 0
-                        }
-                    }
-                    .padding(horizontal = 12.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = stringResource(Res.string.cal_add_btn),
-                    color = CoreKitColors.BgCharcoal,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.ExtraBold
-                )
-            }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Text(dateLabel, color = accent, fontWeight = FontWeight.Bold)
+            TextButton(onClick = { monthOffset = 0; selectedDateKey = getMonthGridInfo(0, 0).todayKey }) { Text(stringResource(Res.string.cal_today), color = accent) }
         }
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TextButton(onClick = { details = true }) { Text(if (russian) "Параметры события" else "Event options", color = accent) }
-            TextButton(onClick = { showUpcoming = !showUpcoming }) { Text(if (showUpcoming) (if (russian) "День" else "Day") else (if (russian) "Предстоящие" else "Upcoming"), color = accent) }
+        Button(onClick = { editing = null; showEditor = true }, modifier = Modifier.fillMaxWidth().height(48.dp), colors = ButtonDefaults.buttonColors(backgroundColor = accent, contentColor = CoreKitColors.BgCharcoal), shape = RoundedCornerShape(10.dp)) {
+            Text(if (russian) "+ Добавить событие" else "+ Add event")
         }
-        if (details) AlertDialog(onDismissRequest = { details = false }, title = { Text(if (russian) "Параметры события" else "Event options") }, text = {
-            Column {
-                OutlinedTextField(description, { description = it }, label = { Text(if (russian) "Описание" else "Description") })
-                Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(allDay, { allDay = it }); Text(if (russian) "Весь день" else "All day") }
-                if (!allDay) OutlinedTextField(endTime, { if (it.length <= 5) endTime = it }, label = { Text(if (russian) "Конец HH:mm" else "End HH:mm") })
-                Text(if (russian) "Повтор" else "Repeat")
-                repeatLabels.forEachIndexed { i, label -> Row(verticalAlignment = Alignment.CenterVertically) { RadioButton(recurrence == i, { recurrence = i }); Text(label) } }
-                Row { palette.forEachIndexed { i, c -> Box(Modifier.padding(4.dp).size(28.dp).background(c, CircleShape).border(if (colorIndex == i) 3.dp else 0.dp, Color.White, CircleShape).clickable { colorIndex = i }) } }
-            }
-        }, confirmButton = { TextButton(onClick = { details = false }) { Text("OK") } })
-
-        // Список событий выбранного дня
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-                .clip(RoundedCornerShape(14.dp))
-                .background(CoreKitColors.CardSurface)
-                .border(1.dp, CoreKitColors.BorderMuted, RoundedCornerShape(14.dp))
-                .padding(10.dp)
-        ) {
-            Text(
-                text = if (showUpcoming) (if (russian) "Предстоящие" else "Upcoming") else selectedDateKey,
-                color = accent,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.sp
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-
-            if (selectedDayEvents.isEmpty()) {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(
-                        text = stringResource(Res.string.cal_no_events_day),
-                        color = CoreKitColors.TextSecondary,
-                        fontSize = 12.sp
-                    )
-                }
-            } else {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    items(selectedDayEvents, key = { it.id }) { ev ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(CoreKitColors.CardHeaderBg)
-                                .padding(horizontal = 10.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text(
-                                    text = (if (showUpcoming) ev.dateKey + " " else "") + (if (ev.allDay) (if (russian) "Весь день" else "All day") else ev.time + if (ev.endTime.isNotBlank()) "–${ev.endTime}" else ""),
-                                    color = palette.getOrElse(ev.color) { accent },
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.ExtraBold
-                                )
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Text(
-                                    text = ev.title + if (ev.description.isNotBlank()) " · ${ev.description}" else "",
-                                    color = CoreKitColors.TextPrimary,
-                                    fontSize = 13.sp,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                            Icon(
-                                imageVector = Icons.Default.Delete,
-                                contentDescription = "Delete",
-                                tint = Color(0xFFFF6E6E),
-                                modifier = Modifier
-                                    .size(16.dp)
-                                    .clickable { onDeleteEvent(ev.id) }
-                            )
-                        }
-                    }
+        Spacer(Modifier.height(10.dp))
+        if (selectedDayEvents.isEmpty()) {
+            Text(stringResource(Res.string.cal_no_events_day), color = CoreKitColors.TextSecondary, modifier = Modifier.fillMaxWidth().padding(20.dp), textAlign = TextAlign.Center)
+        } else LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(selectedDayEvents, key = { it.id }) { ev ->
+                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(CoreKitColors.CardSurface).clickable { editing = ev; showEditor = true }.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (ev.allDay) (if (russian) "Весь день" else "All day") else ev.time, color = palette.getOrElse(ev.color) { accent }, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.width(12.dp))
+                    Text(ev.title, Modifier.weight(1f), color = CoreKitColors.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Icon(Icons.Default.KeyboardArrowRight, null, tint = accent)
                 }
             }
         }
+    }
+    if (showEditor) {
+        val original = editing
+        var title by remember(original) { mutableStateOf(original?.title ?: "") }
+        var hour by remember(original) { mutableStateOf(original?.time?.take(2)?.toIntOrNull() ?: 12) }
+        var minute by remember(original) { mutableStateOf(original?.time?.takeLast(2)?.toIntOrNull() ?: 0) }
+        var allDay by remember(original) { mutableStateOf(original?.allDay ?: false) }
+        var pickTime by remember { mutableStateOf(false) }
+        var confirmDelete by remember { mutableStateOf(false) }
+        val time = "${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}"
+        AlertDialog(onDismissRequest = { showEditor = false }, backgroundColor = CoreKitColors.CardSurface,
+            title = { Text(dateLabel, color = accent) },
+            text = {
+                Column {
+                    OutlinedTextField(title, { title = it }, label = { Text(stringResource(Res.string.cal_event_hint)) }, singleLine = true, colors = fieldColors, modifier = Modifier.fillMaxWidth())
+                    if (!allDay) TextButton(onClick = { pickTime = !pickTime }, modifier = Modifier.fillMaxWidth()) { Text(time, color = accent, fontSize = 24.sp) }
+                    if (!allDay && pickTime) AlarmDialPicker(hour, minute, accent, { hour = it }, { minute = it })
+                    Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(allDay, { allDay = it }, colors = CheckboxDefaults.colors(checkedColor = accent)); Text(if (russian) "Весь день" else "All day", color = CoreKitColors.TextPrimary) }
+                    if (original != null) TextButton(onClick = { confirmDelete = true }) { Text(if (russian) "Удалить" else "Delete", color = Color(0xFFFF6E6E)) }
+                }
+            }, confirmButton = {
+                TextButton(enabled = title.isNotBlank(), onClick = {
+                    if (original == null) onAddEvent(createCalendarEvent(events, selectedDateKey, time, title, allDay))
+                    else onUpdateEvent(editCalendarEvent(original, time, title, allDay))
+                    showEditor = false
+                }) { Text(if (russian) "Сохранить" else "Save", color = if (title.isNotBlank()) accent else CoreKitColors.TextSecondary) }
+            }, dismissButton = { TextButton(onClick = { showEditor = false }) { Text(if (russian) "Отмена" else "Cancel", color = accent) } })
+        if (confirmDelete && original != null) AlertDialog(onDismissRequest = { confirmDelete = false }, title = { Text(if (russian) "Удалить событие?" else "Delete event?") }, confirmButton = { TextButton(onClick = { onDeleteEvent(original.id); showEditor = false }) { Text(if (russian) "Удалить" else "Delete") } }, dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(if (russian) "Отмена" else "Cancel") } })
     }
 }

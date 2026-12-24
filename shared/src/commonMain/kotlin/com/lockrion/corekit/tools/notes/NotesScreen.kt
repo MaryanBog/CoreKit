@@ -2,6 +2,13 @@ package com.lockrion.corekit.tools.notes
 import androidx.compose.ui.text.style.TextDecoration
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.List
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -47,11 +54,10 @@ fun NotesScreen(
     var editingNote by remember { mutableStateOf<CoreNote?>(null) }
     var nextIdCounter by remember { mutableStateOf((notes.maxOfOrNull { it.id } ?: 0L) + 1L) }
 
-    var query by remember { mutableStateOf("") }
-    var sortCreated by remember { mutableStateOf(false) }
-    val sortedNotes = remember(notes, query, sortCreated) {
-        notes.filter { n -> n.title.contains(query, true) || n.body.contains(query, true) || n.checklist.any { it.text.contains(query, true) } }
-            .sortedWith(compareByDescending<CoreNote> { it.isPinned }.thenByDescending { if (sortCreated) it.createdAt else it.updatedAt })
+    var filter by remember { mutableStateOf(0) }
+    var grid by remember { mutableStateOf(false) }
+    val sortedNotes = remember(notes, filter) {
+        visibleNotes(notes, filter)
     }
 
     if (editingNote != null) {
@@ -86,14 +92,10 @@ fun NotesScreen(
                 .navigationBarsPadding()
                 .padding(horizontal = 16.dp, vertical = if (isLandscape) 8.dp else 10.dp)
         ) {
-            // Верхняя панель: в горизонтальном режиме кнопка "+ ЗАМЕТКА" встроена прямо в шапку
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Box(Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Surface(
                     onClick = onBack,
+                    modifier = Modifier.align(Alignment.CenterStart),
                     color = CoreKitColors.CardSurface,
                     shape = RoundedCornerShape(10.dp),
                     border = BorderStroke(1.dp, accent.copy(alpha = 0.5f))
@@ -121,77 +123,60 @@ fun NotesScreen(
 
                 Text(
                     text = stringResource(Res.string.tool_notes_title),
+                    modifier = Modifier.align(Alignment.Center),
                     color = accent,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 2.sp
                 )
-
-                if (isLandscape) {
-                    Surface(
-                        onClick = {
-                            val id = nextIdCounter++
-                            editingNote = CoreNote(id = id, title = "", createdAt = noteTimestamp())
-                        },
-                        color = accent.copy(alpha = 0.16f),
-                        shape = RoundedCornerShape(10.dp),
-                        border = BorderStroke(1.dp, accent)
-                    ) {
-                        Text(
-                            text = stringResource(Res.string.notes_new_btn),
-                            color = accent,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            letterSpacing = 1.sp,
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
-                        )
+                IconButton(onClick = { grid = !grid }, modifier = Modifier.align(Alignment.CenterEnd)) {
+                    val description = stringResource(if (grid) Res.string.core_list_view else Res.string.core_grid_view)
+                    if (grid) {
+                        Icon(Icons.Default.List, contentDescription = description, tint = accent)
+                    } else {
+                        Canvas(Modifier.size(22.dp).then(Modifier.semantics { contentDescription = description })) {
+                            val cell = size.width * 0.42f
+                            for (row in 0..1) for (col in 0..1) {
+                                drawRect(accent, Offset(col * size.width * 0.58f, row * size.height * 0.58f), Size(cell, cell))
+                            }
+                        }
                     }
                 }
             }
 
-            if (!isLandscape) {
-                Spacer(modifier = Modifier.height(12.dp))
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(44.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(accent.copy(alpha = 0.16f))
-                        .border(1.5.dp, accent, RoundedCornerShape(12.dp))
-                        .clickable {
-                            val id = nextIdCounter++
-                            editingNote = CoreNote(id = id, title = "", createdAt = noteTimestamp())
-                        },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = stringResource(Res.string.notes_new_btn),
-                        color = accent,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        letterSpacing = 1.5.sp
-                    )
+            Spacer(Modifier.height(10.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(false, true).forEach { checklist ->
+                    Surface(onClick = { editingNote = CoreNote(id = nextIdCounter++, title = "", createdAt = noteTimestamp(), isChecklist = checklist) }, modifier = Modifier.weight(1f), color = accent.copy(alpha = 0.12f), shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, accent)) {
+                        Row(Modifier.heightIn(min = 48.dp).padding(horizontal = 8.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                            Icon(if (checklist) Icons.Default.Check else Icons.Default.Add, null, tint = accent, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(stringResource(if (checklist) Res.string.core_new_checklist else Res.string.notes_new_btn), color = accent, fontSize = 13.sp)
+                        }
+                    }
                 }
             }
-
+            Spacer(Modifier.height(8.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                listOf(Res.string.core_all, Res.string.core_notes, Res.string.core_checklists).forEachIndexed { index, res ->
+                    Surface(onClick = { filter = index }, modifier = Modifier.weight(1f), color = if (filter == index) accent else CoreKitColors.CardSurface, shape = RoundedCornerShape(8.dp)) {
+                        Text(stringResource(res), modifier = Modifier.padding(8.dp), color = if (filter == index) CoreKitColors.BgCharcoal else accent, fontSize = 12.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                    }
+                }
+            }
             Spacer(modifier = Modifier.height(12.dp))
 
-            OutlinedTextField(query, { query = it }, singleLine = true,
-                placeholder = { Text(stringResource(Res.string.notes_search)) }, modifier = Modifier.fillMaxWidth())
-            TextButton(onClick = { sortCreated = !sortCreated }) {
-                Text(stringResource(if (sortCreated) Res.string.notes_sort_created else Res.string.notes_sort_updated), color = accent)
-            }
             if (sortedNotes.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(
-                        text = stringResource(if (query.isBlank()) Res.string.notes_empty else Res.string.notes_no_results),
-                        color = CoreKitColors.TextSecondary,
-                        fontSize = 13.sp
-                    )
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Icon(Icons.Default.Edit, contentDescription = null, tint = accent.copy(alpha = 0.45f), modifier = Modifier.size(48.dp))
+                        Text(stringResource(if (filter == 2) Res.string.notes_empty_checklists else Res.string.notes_empty), color = CoreKitColors.TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                        Text(stringResource(Res.string.notes_empty_hint), color = CoreKitColors.TextSecondary, fontSize = 13.sp)
+                    }
                 }
             } else {
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(if (isLandscape) 2 else 1),
+                    columns = GridCells.Fixed(if (grid) 2 else 1),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier.fillMaxSize()
@@ -224,6 +209,7 @@ fun NotesScreen(
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.weight(1f)
                                 )
+                                TextButton(onClick = { onSaveNote(note.copy(isPinned = !note.isPinned)) }, contentPadding = PaddingValues(2.dp)) { Text(if (note.isPinned) "★" else "☆", color = accent) }
                                 if (note.isPinned) {
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
@@ -244,6 +230,10 @@ fun NotesScreen(
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
+                            if (note.isChecklist && note.checklist.isNotEmpty()) {
+                                Spacer(Modifier.height(8.dp))
+                                LinearProgressIndicator(progress = note.checklist.count { it.isDone }.toFloat() / note.checklist.size, modifier = Modifier.fillMaxWidth(), color = accent, backgroundColor = accent.copy(alpha = 0.15f))
+                            }
                         }
                     }
                 }
@@ -283,7 +273,7 @@ private fun NoteEditorView(
         return lastSaved
     }
     LaunchedEffect(title, body, checklist, isPinned, isChecklistMode) { saveDraft() }
-    val exportText = listOf(title, if (isChecklistMode) checklist.joinToString("\n") { (if (it.isDone) "[x] " else "[ ] ") + it.text } else body).filter { it.isNotBlank() }.joinToString("\n\n")
+    val exportText = exportNoteText(title, body, checklist, isChecklistMode)
     if (confirmDelete) AlertDialog(onDismissRequest = { confirmDelete = false },
         title = { Text(stringResource(Res.string.notes_delete_confirm)) },
         confirmButton = { TextButton(onClick = { confirmDelete = false; onDelete(initialNote.id) }) { Text(stringResource(Res.string.notes_delete)) } },
@@ -576,7 +566,7 @@ private fun ColumnScope.NoteBodyOrChecklist(
                         .border(1.dp, CoreKitColors.BorderMuted, RoundedCornerShape(10.dp))
                         .clickable {
                             onChecklistChange(
-                                checklist.map { if (it.id == item.id) it.copy(isDone = !it.isDone) else it }
+                                toggleTask(checklist, item.id)
                             )
                         }
                         .padding(horizontal = 12.dp, vertical = 10.dp),
@@ -604,9 +594,9 @@ private fun ColumnScope.NoteBodyOrChecklist(
                     )
                     val index = checklist.indexOf(item)
                     TextButton(enabled = index > 0, onClick = {
-                        onChecklistChange(checklist.toMutableList().apply { add(index - 1, removeAt(index)) })
+                        onChecklistChange(moveTaskUp(checklist, index))
                     }, contentPadding = PaddingValues(0.dp), modifier = Modifier.width(36.dp)) { Text("↑", color = accent) }
-                    IconButton(onClick = { onChecklistChange(checklist.filterNot { it.id == item.id }) }, modifier = Modifier.size(36.dp)) {
+                    IconButton(onClick = { onChecklistChange(removeTask(checklist, item.id)) }, modifier = Modifier.size(36.dp)) {
                         Icon(Icons.Default.Delete, stringResource(Res.string.notes_delete), tint = accent)
                     }
                 }

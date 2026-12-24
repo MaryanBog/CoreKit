@@ -3,13 +3,12 @@ package com.lockrion.corekit.tools.calendar
 import com.lockrion.corekit.hub.readDeskSetting
 import com.lockrion.corekit.hub.writeDeskSetting
 
-fun saveCalendarEvents(events: List<CalendarEvent>) = writeDeskSetting("calendarV1", buildString {
+internal fun encodeCalendarEvents(events: List<CalendarEvent>): String = buildString {
     fun field(s: String) { append(s.length); append(':'); append(s) }
     field(events.size.toString())
     events.forEach { e -> listOf(e.id.toString(), e.dateKey, e.time, e.title, e.description, e.endTime, e.allDay.toString(), e.repeat.toString(), e.color.toString()).forEach { field(it) } }
-})
-fun loadCalendarEvents(): List<CalendarEvent> = runCatching {
-    val raw = readDeskSetting("calendarV1").orEmpty()
+}
+internal fun decodeCalendarEvents(raw: String): List<CalendarEvent> = runCatching {
     var pos = 0
     fun field(): String {
         val colon = raw.indexOf(':', pos); require(colon >= pos)
@@ -21,6 +20,9 @@ fun loadCalendarEvents(): List<CalendarEvent> = runCatching {
         CalendarEvent(field().toLong(), field(), field(), field(), field(), field(), field().toBoolean(), field().toInt(), field().toInt())
     }.also { require(pos == raw.length) }
 }.getOrDefault(emptyList())
+
+fun saveCalendarEvents(events: List<CalendarEvent>) = writeDeskSetting("calendarV1", encodeCalendarEvents(events))
+fun loadCalendarEvents(): List<CalendarEvent> = decodeCalendarEvents(readDeskSetting("calendarV1").orEmpty())
 
 fun validEventTime(s: String): Boolean = s.length == 5 && s[2] == ':' && (s.take(2).toIntOrNull() ?: -1) in 0..23 && (s.takeLast(2).toIntOrNull() ?: -1) in 0..59
 private fun leap(y: Int) = y % 4 == 0 && (y % 100 != 0 || y % 400 == 0)

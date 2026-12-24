@@ -5,6 +5,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -59,68 +63,15 @@ fun CalculatorScreen(
         }
     }
 
-    fun updateExpression(next: String) {
-        expression = next
-        previewResult = if (next.isBlank()) "0" else CalculatorEngine.evaluate(next)
-    }
-
     fun onKeyTap(key: String) {
-        val operators = setOf("+", "−", "×", "÷")
-        when (key) {
-            "C" -> {
-                expression = ""
-                previewResult = "0"
-            }
-            "⌫" -> {
-                if (expression.isNotEmpty()) {
-                    updateExpression(expression.dropLast(1))
-                }
-            }
-            "±" -> { if (expression.isNotBlank()) updateExpression("−($expression)") }
-            "sin", "cos", "tan", "ln", "log" -> updateExpression(expression + key + "(")
-            "x²" -> {
-                if (expression.isNotEmpty() && expression.last().toString() !in operators) {
-                    updateExpression(expression + "²")
-                }
-            }
-            "( )" -> {
-                val open = expression.count { it == '(' }
-                val close = expression.count { it == ')' }
-                val last = expression.lastOrNull()
-                val bracket = if (open > close && last != null && (last.isDigit() || last == ')' || last == '²' || last == 'π')) {
-                    ")"
-                } else {
-                    "("
-                }
-                updateExpression(expression + bracket)
-            }
-            "=" -> {
-                if (expression.isNotBlank()) {
-                    val finalRes = CalculatorEngine.evaluate(expression, preview = false)
-                    if (finalRes != "Error") {
-                        onAddHistory(CalcHistoryItem(expression = expression, result = finalRes))
-                        expression = finalRes
-                        previewResult = finalRes
-                    } else {
-                        previewResult = "Error"
-                    }
-                }
-            }
-            else -> {
-                if (key in operators) {
-                    if (expression.isEmpty() && key != "−") return
-                    val last = expression.lastOrNull()?.toString()
-                    if (last in operators) {
-                        updateExpression(expression.dropLast(1) + key)
-                        return
-                    }
-                }
-                updateExpression(expression + key)
-            }
-        }
+        val state = CalculatorInput(expression, previewResult)
+        val item = state.tap(key)
+        expression = state.expression
+        previewResult = state.previewResult
+        item?.let(onAddHistory)
     }
 
-    val keypad = (if (mode == 1) listOf(listOf("sin", "cos", "tan", "^"), listOf("√", "x²", "ln", "log"), listOf("π", "±", "( )", "00")) else listOf(listOf("±", "( )", "00", "√"))) + listOf(
+    val keypad = (if (mode == 1) listOf(listOf("sin", "cos", "tan", "^"), listOf("√", "x²", "ln", "log"), listOf("π", "±", "( )", "00")) else listOf(listOf("±", "( )", "x²", "√"))) + listOf(
         listOf("C", "⌫", "%", "÷"),
         listOf("7", "8", "9", "×"),
         listOf("4", "5", "6", "−"),
@@ -204,21 +155,64 @@ fun CalculatorScreen(
 
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                 listOf(label("Basic", "Обычный"), label("Scientific", "Научный"), label("Discount", "Скидки")).forEachIndexed { index, name ->
-                    TextButton(onClick = { mode = index }) { Text(name, color = if (mode == index) accent else CoreKitColors.TextSecondary) }
+                    Surface(onClick = { mode = index }, modifier = Modifier.weight(1f).padding(horizontal = 3.dp), color = if (mode == index) accent else CoreKitColors.CardSurface, shape = RoundedCornerShape(10.dp)) { Text(name, modifier = Modifier.padding(vertical = 10.dp), textAlign = TextAlign.Center, color = if (mode == index) CoreKitColors.BgCharcoal else accent, fontSize = 12.sp) }
                 }
             }
             if (mode == 2) {
-                Column(Modifier.fillMaxWidth().padding(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(price, { price = it }, label = { Text(label("Original price", "Исходная цена")) }, singleLine = true)
-                    OutlinedTextField(discount, { discount = it }, label = { Text(label("Discount %", "Скидка %")) }, singleLine = true)
-                    val p = price.replace(',', '.').toDoubleOrNull()
-                    val d = discount.replace(',', '.').toDoubleOrNull()
-                    if (p != null && d != null && p.isFinite() && p >= 0 && d in 0.0..100.0) {
-                        val saved = p * (d / 100)
-                        val total = CalculatorEngine.format(p - saved)
-                        Text(label("Final price", "Итоговая цена") + ": " + total, color = accent, fontSize = 24.sp)
-                        Text(label("Savings", "Экономия") + ": " + CalculatorEngine.format(saved))
-                        TextButton(onClick = { clipboard.setText(AnnotatedString(total)) }) { Text(label("Copy", "Копировать")) }
+                val (p, d, saved, total) = calculateDiscount(price, discount)
+                val fieldColors = TextFieldDefaults.outlinedTextFieldColors(
+                    textColor = CoreKitColors.TextPrimary, cursorColor = accent,
+                    focusedBorderColor = accent, focusedLabelColor = accent,
+                    unfocusedBorderColor = CoreKitColors.BorderMuted,
+                    unfocusedLabelColor = CoreKitColors.TextSecondary
+                )
+                Column(Modifier.fillMaxWidth().weight(1f).imePadding().verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(CoreKitColors.CardSurface).padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        OutlinedTextField(price, { price = it }, modifier = Modifier.fillMaxWidth(),
+                            label = { Text(label("Original price", "Исходная цена")) }, singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), colors = fieldColors,
+                            isError = price.isNotBlank() && p == null)
+                        OutlinedTextField(discount, { discount = it }, modifier = Modifier.fillMaxWidth(),
+                            label = { Text(label("Discount (%)", "Скидка (%)")) }, singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), colors = fieldColors,
+                            isError = discount.isNotBlank() && d == null)
+                        listOf(listOf(5, 10, 20, 25), listOf(30, 40, 50, 75)).forEach { presets ->
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                presets.forEach { value ->
+                                    val selected = d == value.toDouble()
+                                    Surface(onClick = { discount = value.toString() }, modifier = Modifier.weight(1f),
+                                        color = if (selected) accent else CoreKitColors.CardHeaderBg,
+                                        shape = RoundedCornerShape(8.dp), border = BorderStroke(1.dp, accent.copy(alpha = 0.45f))) {
+                                        Text("$value%", modifier = Modifier.padding(vertical = 12.dp), textAlign = TextAlign.Center,
+                                            color = if (selected) CoreKitColors.BgCharcoal else accent, fontSize = 13.sp)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(CoreKitColors.CardSurface).padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(label("FINAL PRICE", "ИТОГОВАЯ ЦЕНА"), color = CoreKitColors.TextSecondary, fontSize = 12.sp)
+                        Text(total ?: "—", color = accent, fontSize = 36.sp, fontWeight = FontWeight.Bold)
+                        Divider(color = CoreKitColors.BorderMuted)
+                        listOf(label("Original price", "Исходная цена") to (p?.let { CalculatorEngine.format(it) } ?: "—"),
+                            label("Discount", "Скидка") to (d?.let { CalculatorEngine.format(it) + "%" } ?: "—"),
+                            label("You save", "Экономия") to (saved?.let { CalculatorEngine.format(it) } ?: "—")).forEachIndexed { index, item ->
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                Text(item.first, color = if (index == 2) accent else CoreKitColors.TextSecondary)
+                                Text(item.second, color = if (index == 2) accent else CoreKitColors.TextPrimary, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(onClick = { price = ""; discount = ""; copiedNotice = false }, modifier = Modifier.weight(1f),
+                            border = BorderStroke(1.dp, accent)) { Text(label("Reset", "Сброс"), color = accent) }
+                        Button(onClick = { total?.let { clipboard.setText(AnnotatedString(it)); copiedNotice = true } },
+                            enabled = total != null, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(backgroundColor = accent, contentColor = CoreKitColors.BgCharcoal)) {
+                            Text(if (copiedNotice) label("Copied", "Скопировано") else label("Copy", "Копировать"))
+                        }
                     }
                 }
             } else if (isLandscape) {
@@ -406,6 +400,7 @@ private fun CalcDisplayBox(
             )
             Spacer(modifier = Modifier.weight(1f))
         }
+        TextButton(onClick = onCopy, modifier = Modifier.height(32.dp)) { Text(stringResource(Res.string.core_copy_result), color = accent, fontSize = 11.sp) }
         Text(
             text = expression.ifEmpty { "0" },
             color = CoreKitColors.TextSecondary,
@@ -417,7 +412,7 @@ private fun CalcDisplayBox(
         Spacer(modifier = Modifier.height(6.dp))
         Text(
             text = "= $previewResult",
-            color = if (previewResult == "Error") Color(0xFFFF5252) else CoreKitColors.TextPrimary,
+            color = if (previewResult == "Error") Color(0xFFFF5252) else accent,
             fontSize = if (isCompact) 30.sp else 38.sp,
             fontWeight = FontWeight.Black,
             maxLines = 2,

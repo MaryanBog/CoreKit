@@ -24,3 +24,5 @@ expect fun stopRingingAlarm()
 expect fun scheduleTimer(seconds: Int)
 expect fun cancelTimer()
 expect fun nextAlarmMinutes(alarm: CoreAlarm): Int
+
+expect fun isClockRinging(): Boolean
