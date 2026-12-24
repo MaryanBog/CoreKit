@@ -10,6 +10,8 @@ kotlin {
         val androidMain by getting {
             dependencies {
                 implementation(project(":shared"))
+                implementation(compose.foundation)
+                implementation(compose.ui)
             }
         }
     }
@@ -23,8 +25,8 @@ android {
         applicationId = "com.lockrion.corekit"
         minSdk = (findProperty("android.minSdk") as String).toInt()
         targetSdk = (findProperty("android.targetSdk") as String).toInt()
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.2"
     }
     buildTypes {
         getByName("release") {
@@ -32,8 +34,10 @@ android {
             isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                "corekit-release.pro"
             )
+            // Preserve any local project-specific rules if present.
+            if (file("proguard-rules.pro").isFile) proguardFile("proguard-rules.pro")
         }
     }
     compileOptions {
