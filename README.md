@@ -1,49 +1,115 @@
-# COREKIT
+# CoreKit
 
-**COREKIT** is a modular all-in-one pocket workspace built with **Kotlin Multiplatform & Compose Multiplatform**. Instead of juggling dozens of separate ad-supported utilities, COREKIT brings essential everyday tools together on a single dark hexagonal desk with live interactive module cards.
+**CoreKit** is a modular all-in-one pocket workspace developed by **Lockrion** using Kotlin Multiplatform and Compose Multiplatform. It combines essential everyday tools in a single customizable dashboard with a dark hexagonal design and individual module accents.
 
----
+## Current Release
 
-## Implemented Features (MVP)
+- **Version:** 1.0.1 (versionCode 2)
+- **Status:** Closed beta preparation / Google Play testing
+- **Android package:** `com.lockrion.corekit`
+- **Available modules:** 4 of 12
+- **Languages:** English and Russian
 
-### 1. Modular Hub (Workspace Desk)
-* **Hexagonal UI in Emerald Neon (`#00E676`)**: Deep charcoal background (`#080B0E`), lightweight `Canvas`-rendered honeycomb grid, and high-contrast cards with individual neon accents.
-* **Live Card Previews**: Every card on the desk displays real-time data without needing to open the tool (live clock & active countdown timer, current date & next upcoming event, pinned/latest note or checklist progress, and last calculation).
-* **Desk Customization (`EDIT DESK`)**:
-  * **Drag & Drop**: Freely reorder tool cards across the grid.
-  * **Show / Hide Modules**: Hide unused tools from the desk and restore them anytime.
-* **Bilingual Localization (`EN` / `RU`)**: All UI strings are stored in `composeResources` (`strings.xml` / `values-ru/strings.xml`) with instant on-the-fly language switching from the settings menu.
+## Available Tools
 
-### 2. Built-in Tools (4 Core Modules)
-* **Calculator (`Calculator`)**: Chained math expressions, percentages, live result preview, one-tap copy to clipboard, calculation history with tap-to-reuse, and automatic live card updates in the hub.
-* **Clock (`Clock`)**:
-  * **Time**: Large digital system clock with live seconds and date.
-  * **Timer**: Quick presets (`1m`, `5m`, `15m`, `25m`), `±1m` step controls, and a background countdown that keeps ticking right on the hub card.
-  * **Stopwatch**: High-precision stopwatch with hundredths of a second and lap recording (`Lap`).
-* **Notepad (`Notepad`)**: Create plain text notes or interactive checklists with completion tracking, pin important notes to the top, and display the top note directly on the hub card.
-* **Calendar (`Calendar`)**: Interactive monthly grid with month navigation, event indicator dots, quick event creation with timestamps, and next-event preview under the date in the hub.
+### Calculator
+- Basic and scientific calculations, percentages and discounts.
+- Live results, calculation history and clipboard copying.
 
----
+### Clock
+- Clock, alarm clock, countdown timer, stopwatch and world clock.
+- Circular time selection for alarms and timers.
+- World clock with searchable cities and multiple time zones.
 
-## Roadmap (Future Plans)
+### Notepad
+- Plain text notes and interactive checklists.
+- Pin important notes and track checklist completion.
+- Grid and list layouts, with pinned notes displayed first.
 
-### Core Enhancements
-* **Local Persistence**: Save card ordering, visibility preferences, selected language, calculator history, notes, and calendar events across app restarts.
-* **System Back Navigation**: Handle system back gestures/buttons (`BackHandler`) to smoothly return from an open tool to the main desk.
-* **Alerts & Reminders**: Sound/vibration feedback on timer completion and scheduled notifications for calendar events.
+### Calendar
+- Monthly calendar with month navigation and event indicators.
+- Create, edit and delete timed or all-day events.
+- Simplified event editor with circular time selection.
 
-### Upcoming Module Cards
-* **Unit & Currency Converter (`Converter`)**: Instant conversion for length, weight, temperature, speed, volume, and currencies.
-* **QR & Password Studio (`QR & Passwords`)**: Strong password generator and fast QR code scanner/generator.
-* **Flashlight & Bubble Level (`Utility Tools`)**: Flashlight controller (with SOS mode) and accelerometer-based spirit level.
-* **Voice Memo (`Voice Memo`)**: Quick audio note recording directly from the desk.
-* **Focus / Pomodoro (`Focus`)**: Extended focus sessions with productivity stats.
+## Workspace and Settings
 
----
+- Dark interface with emerald accents and a hexagonal background.
+- Live module previews on the dashboard.
+- Drag-and-drop card ordering and visibility settings for released modules.
+- English and Russian localization.
+- Local storage for settings and supported tool data.
+- No account or registration required for the available tools.
 
-## Tech Stack & Project Structure
+## Modules in Development
 
-* **Kotlin Multiplatform (`1.9.24`)** + **Compose Multiplatform (`1.6.11`)**
-* `androidApp/` — Android entry point, adaptive launcher icons, and manifest
-* `shared/src/commonMain/` — Shared hub UI, tool modules, theme, and localization (`composeResources`)
-* `shared/src/androidMain/` & `shared/src/iosMain/` — Platform-specific implementations (`expect/actual`) for system date/time, calendar grid, and locale
+The following eight modules remain in the source code but are intentionally hidden from the dashboard and visibility settings in version 1.0.1. They will be enabled individually after refinement and testing.
+
+| Module | Release status |
+| --- | --- |
+| Unit and Currency Converter | Hidden |
+| QR Scanner and Generator | Hidden |
+| Password Generator | Hidden |
+| Voice Recorder | Hidden |
+| Flashlight | Hidden |
+| Measurement Tools | Hidden |
+| Document Scanner | Hidden |
+| Randomizer | Hidden |
+
+The release allowlist is maintained in `CoreKitModels.kt` (`releasedCoreToolIds`). Hiding modules does not remove their implementation or stored data.
+
+## Automated Testing
+
+Latest reported Android debug unit test results for version 1.0.1:
+
+| Module | Passed | Failed |
+| --- | ---: | ---: |
+| Calculator | 58 | 0 |
+| Clock | 32 | 0 |
+| Notepad | 32 | 0 |
+| Calendar | 36 | 0 |
+| **Total** | **158** | **0** |
+
+```text
+COREKIT | Total: 158 | PASS: 158 | FAIL: 0 | SKIP: 0
+BUILD SUCCESSFUL
+```
+
+These results cover automated module logic tests, not all Android hardware behavior, UI interactions or iOS functionality.
+
+## Build and Test
+
+Open the project in Android Studio or use the Gradle wrapper from the repository root.
+
+Build the Android debug APK:
+
+```bash
+./gradlew :androidApp:assembleDebug
+```
+
+Run all Android debug unit tests:
+
+```bash
+./gradlew :shared:testDebugUnitTest --console=plain
+```
+
+For Google Play distribution, generate a signed release Android App Bundle (AAB) using the existing signing key. Keep signing keys and passwords outside version control.
+
+## Technology and Project Structure
+
+- **Kotlin Multiplatform** and **Compose Multiplatform**.
+- `androidApp/` — Android application entry point, launcher resources and release configuration.
+- `shared/src/commonMain/` — shared UI, dashboard, tool modules, themes and localization resources.
+- `shared/src/androidMain/` — Android-specific implementations.
+- `shared/src/iosMain/` — iOS-specific implementations; iOS feature parity is not yet verified.
+
+## Roadmap
+
+- Complete Google Play closed testing and address tester feedback.
+- Refine and test the eight hidden modules before enabling them in future releases.
+- Improve platform integration, reliability and usability.
+
+## Website and Support
+
+- Website: https://lockrion.com/corekit/
+- Privacy Policy: https://lockrion.com/corekit/privacy.html
+- Developer: Lockrion
